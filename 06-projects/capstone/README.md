@@ -1,0 +1,2 @@
+# Foundation capstone | PLANNED
+Combine the Java lab, local proxy/TLS concepts, Kubernetes deployment, CI/CD, identity principles, monitoring and recovery. Use a fictional diagram. Demonstrate a repeatable deploy, clear validation, safe failed release recovery, and a 5-minute English architecture explanation. Score explanation, application, debugging and delayed recall individually. Repeat weak parts before selecting specialization.

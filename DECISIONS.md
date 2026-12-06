@@ -1,0 +1,14 @@
+# Roadmap decisions
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-06 | One private learning repository with topic folders | Easier AI continuity and fewer duplicate trackers |
+| 2026-12-06 | 16-week core, optional extension to 24 weeks | Skills need evidence and flexibility rather than a deadline |
+| 2026-12-06 | Early Kubernetes/CI/CD fast lane | Work-aligned learning may be needed before the full foundation |
+| 2026-12-06 | Hold final specialization | Shared foundations first; evaluate interest and recruitment evidence |
+| 2026-12-06 | Security and operational resilience throughout | Enterprise systems require more than deployment knowledge |
+| 2026-12-06 | AI from day one, hobby optional | Practical tutor use without a second compulsory syllabus |
+| 2026-12-06 | English practice integrated into teach-back | Technical clarity matters more than grammar memorisation alone |
+| 2026-12-06 | Sanitised evidence only | Protect employer confidentiality and accurate interview claims |
+
+Future changes: date, old plan, new plan, reason, evidence, and effect on checkpoints.

@@ -1,0 +1,6 @@
+# Request lifecycle (fictional example)
+Client -> DNS -> network transport -> reverse proxy -> application -> database -> response.
+DNS resolves names to records; it does not forward HTTP traffic. Routing chooses paths between networks. NAT translates addresses (and sometimes ports); it is not a substitute for firewall policy. TCP establishes transport; HTTP defines application requests and responses.
+A forward proxy acts for clients; a reverse proxy acts in front of servers. Load balancing distributes traffic over eligible backends according to implementation and policy, not necessarily least load. A service can return errors even when the TCP port is reachable.
+TLS provides confidentiality/integrity and authenticated endpoint identity when properly verified. Modern TLS typically uses ephemeral key agreement; certificates authenticate identities and traffic keys protect data. Separate TLS termination points imply separate sessions. SNI carries a requested hostname during the handshake; SAN entries represent certificate identities. The HTTP Host header is separate.
+Lab goal: explain each step, identify what changes at each hop, and verify behaviour using fictional personal endpoints.

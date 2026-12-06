@@ -1,0 +1,65 @@
+# Progress — authoritative current state
+
+Updated: 2026-12-06 | Current position: Week 1, before diagnostic
+
+Status codes: U unassessed; C concept; G guided practice; I independent; V verified; R revision required. Prior self-reported exposure is not independently tested.
+
+## Starting context
+- User reports Java/Spring Boot experience, some Linux and networking familiarity, exposure to enterprise container platforms, deployment, identity and troubleshooting.
+- Wants intermediate foundations, then architecture depth, security and cloud skills; specialization deferred.
+- Upcoming work-aligned learning priorities: Java service migration to containers/Kubernetes, CI/CD and artifact repository concepts.
+- ChatGPT tutor by default, one question at a time in voice study. English: grammar + technical speaking.
+- No diagnostic, lab, assessment or repository import has yet been performed in this starter repository.
+
+## Current focus
+- [ ] Read the study rules.
+- [ ] Complete Linux baseline (L01–L04).
+- [ ] Complete networking baseline (N01–N03).
+- [ ] Create a disposable local lab plan and take a baseline snapshot where applicable.
+- [ ] Record a 60-second English technical explanation.
+- [ ] Schedule next session after actual results.
+
+## Skill registry
+| ID | Skill | Status | Evidence link / date | Next review |
+|---|---|---|---|---|
+| L01 | Filesystem, permissions, users | U | — | — |
+| L02 | Processes, signals, services, logs | U | — | — |
+| L03 | Shell, redirection, scripting | U | — | — |
+| L04 | Packages, storage, resource diagnostics | U | — | — |
+| L05 | SSH principles and Linux troubleshooting | U | — | — |
+| N01 | IP, subnetting, routes | U | — | — |
+| N02 | TCP/UDP, ports, DNS, HTTP | U | — | — |
+| N03 | NAT, proxies, load balancing | U | — | — |
+| N04 | TLS, PKI, certificate trust, SNI | U | — | — |
+| N05 | Firewalls, segmentation, network troubleshooting | U | — | — |
+| D01 | Images, containers, networks, volumes | U | — | — |
+| D02 | Builds, registries and image lifecycle | U | — | — |
+| K01 | Cluster architecture and workloads | U | — | — |
+| K02 | Services, DNS, ingress, endpoints | U | — | — |
+| K03 | Config, identity, RBAC, storage | U | — | — |
+| K04 | Helm, probes, rollouts, troubleshooting | U | — | — |
+| P01 | Git, CI jobs/stages/runners | U | — | — |
+| P02 | Artifacts, registry and supply chain | U | — | — |
+| P03 | Deployment, approvals, verification, rollback | U | — | — |
+| C01 | Cloud compute/network/storage/IAM | U | — | — |
+| C02 | Availability, resilience and cost | U | — | — |
+| S01 | Identity, TLS, secure configuration | U | — | — |
+| S02 | Defensive security, governance, risk | U | — | — |
+| O01 | Logs, metrics, traces and incidents | U | — | — |
+| O02 | Backups, restore and DR | U | — | — |
+| A01 | ChatGPT tutor and prompting | U | — | — |
+| A02 | Local model inference and memory | U | — | — |
+| A03 | Agents, tools, MCP | U | — | — |
+| A04 | RAG, fine-tuning and creative workflows | U | — | — |
+| E01 | Grammar and vocabulary | U | — | — |
+| E02 | Spoken technical clarity | U | — | — |
+| E03 | Interview/incident explanation | U | — | — |
+| X01 | Integrated capstone | U | — | — |
+
+## Revision queue
+No due dates until actual evidence exists. Add rows using the revision template.
+| Skill ID | Last checked | Due | Question or gap | Result |
+|---|---|---|---|---|
+
+## Decisions pending
+Cloud practice provider; personal lab environment; specialization and certifications (after foundation); employer-specific recruitment eligibility (verify at relevant time).

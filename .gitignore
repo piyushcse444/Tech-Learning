@@ -1,0 +1,40 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*kubeconfig*
+.kube/
+.ssh/
+credentials/
+secrets/
+# Large model files, dependency caches, generated artifacts
+*.gguf
+*.safetensors
+*.ckpt
+*.bin
+*.onnx
+*.zip
+*.whl
+.venv/
+venv/
+__pycache__/
+node_modules/
+target/
+build/
+dist/
+.pytest_cache/
+.idea/
+.vscode/
+*.log
+*.tfstate
+*.tfstate.*
+.terraform/
+# Local unreviewed material
+local-only/
+.DS_Store
+Thumbs.db
