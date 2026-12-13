@@ -1,6 +1,6 @@
 # Progress — authoritative current state
 
-Updated: 2026-12-06 | Current position: Week 1, before diagnostic
+Updated: 2026-12-12 | Current position: Week 1, Day 1 Linux checkpoint (in progress)
 
 Status codes: U unassessed; C concept; G guided practice; I independent; V verified; R revision required. Prior self-reported exposure is not independently tested.
 
@@ -9,10 +9,13 @@ Status codes: U unassessed; C concept; G guided practice; I independent; V verif
 - Wants intermediate foundations, then architecture depth, security and cloud skills; specialization deferred.
 - Upcoming work-aligned learning priorities: Java service migration to containers/Kubernetes, CI/CD and artifact repository concepts.
 - ChatGPT tutor by default, one question at a time in voice study. English: grammar + technical speaking.
-- No diagnostic, lab, assessment or repository import has yet been performed in this starter repository.
+- Linux concept diagnostic started; written answers assessed. No learner-executed lab evidence or delayed recall has been recorded.
 
 ## Current focus
-- [ ] Read the study rules.
+- [x] Read the study rules.
+- [x] Discuss filesystem/inodes, links, hierarchy and ordinary rwx permissions.
+- [ ] Retest symlinks, deleted-open files, inode exhaustion and directory traversal; answer sticky bit question.
+- [ ] Run disposable inode/link and permission labs; capture actual evidence.
 - [ ] Complete Linux baseline (L01–L04).
 - [ ] Complete networking baseline (N01–N03).
 - [ ] Create a disposable local lab plan and take a baseline snapshot where applicable.
@@ -22,7 +25,7 @@ Status codes: U unassessed; C concept; G guided practice; I independent; V verif
 ## Skill registry
 | ID | Skill | Status | Evidence link / date | Next review |
 |---|---|---|---|---|
-| L01 | Filesystem, permissions, users | U | — | — |
+| L01 | Filesystem, permissions, users | R | [Partial concept assessment, 2026-12-12](01-linux/notes/week1-day1-filesystem-permissions.md#11-checkpoint) | 2026-12-13 |
 | L02 | Processes, signals, services, logs | U | — | — |
 | L03 | Shell, redirection, scripting | U | — | — |
 | L04 | Packages, storage, resource diagnostics | U | — | — |
@@ -57,9 +60,14 @@ Status codes: U unassessed; C concept; G guided practice; I independent; V verif
 | X01 | Integrated capstone | U | — | — |
 
 ## Revision queue
-No due dates until actual evidence exists. Add rows using the revision template.
+Dates below are proposed retrieval checks based on the conversation checkpoint; practical results remain pending.
 | Skill ID | Last checked | Due | Question or gap | Result |
 |---|---|---|---|---|
+| L01 | 2026-12-12 | 2026-12-13 | Hard vs symbolic link after unlink/recreate; directory x vs file permissions | Pending |
+| L01 | 2026-12-12 | 2026-12-15 | Explain inode allocation/exhaustion and independently run links lab | Pending |
+| L01 / L02 / L04 | 2026-12-12 | 2026-12-19 | Explain deleted-open files, fd vs RAM, df vs du; demonstrate safe example | Pending |
+| L01 | 2026-12-12 | 2026-12-26 | Mixed retrieval: hierarchy, octal mode, least privilege | Pending |
+| L01 | 2026-12-12 | 2027-01-11 | Delayed recall and practical recheck | Pending |
 
 ## Decisions pending
 Cloud practice provider; personal lab environment; specialization and certifications (after foundation); employer-specific recruitment eligibility (verify at relevant time).
