@@ -13,3 +13,7 @@ Time spent (actual): | Skill IDs:
 - Next action:
 - Files changed:
 - Suggested commit message:
+
+- Cybersecurity control/role relevance:
+- Hindsight record ID and retention status (confirmed / pending / not attempted):
+- Separate historical or agent-executed evidence from new learner-demonstrated knowledge.

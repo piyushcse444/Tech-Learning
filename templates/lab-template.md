@@ -14,3 +14,8 @@ Safe simulated fault; hypothesis; evidence; fix; retest.
 ## Cleanup/rollback
 ## Teach-back
 ## Evidence and next practice
+
+## Security control and role relevance
+Control objective, threat/risk, applicable skill IDs, expected positive/negative results, scope and rollback.
+## Evidence attribution
+Learner hypothesis/decision; Hermes setup or learner-directed tool output; learner independent explanation. Do not equate agent actions with independent mastery.

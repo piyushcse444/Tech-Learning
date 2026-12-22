@@ -1,0 +1,5 @@
+- Tech-Learning repository is the structured source of truth: AGENTS.md, ROADMAP.md, PROGRESS.md and HANDOVER.md determine session rules, curriculum and verified evidence.
+- Read the latest main and pending PRs; use dated branches and manual review only.
+- Work within an isolated synthetic lab; protect existing AI services and confidential employer data. Learner makes decisions; agent performs approved setup/tests.
+- Use session_hindsight_memory.md as compact latest-session export and the configured cybersecurity Hindsight bank; avoid duplicate imports, assert retention only when confirmed.
+- Do not store changing lesson history or credentials here; retrieve relevant sessions and check current progress.
