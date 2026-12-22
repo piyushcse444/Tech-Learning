@@ -1,30 +1,22 @@
 # Session Hindsight Memory
 
-Session ID: CYBER-W01-2026-12-22-02
+Session ID: CYBER-W01-2026-12-22-03
 Date: 2026-12-22 (India)
-Session type: Learning workflow and lab planning; no new technical assessment
-Skills: L01–L05
-Evidence source: Existing Linux checkpoint dated 2026-12-12 and PROGRESS.md; current learner instructions.
+Session type: Career and tutor-configuration planning, no new technical assessment
+Skills: L01–L05; planned S03–S07
 
-## Learning state
-- Career direction: defensive cybersecurity; Linux, networking, cloud security and troubleshooting are the initial foundations.
-- Previously demonstrated in concept assessment: same-filesystem rename, ordinary rwx/octal permission classes, directory write/traverse requirements for deletion, basic hard-link behavior, filesystem hierarchy and least-privilege intent.
-- No new technical concepts were assessed in this planning session.
+## Career preference
+- Target regular cybersecurity specialist and technical positions in Indian PSUs, public-sector banks, government organisations or regulators. Stability, relevant technical depth and compensation growth matter. Internal promotion remains a backup.
+- Prioritise Linux, networking, IAM, cloud security, vulnerability management, SOC/incident response, secure platforms and information systems audit/GRC. Choose certifications and depth only after checking actual recruitment requirements and demonstrated skills.
 
-## Observed misconceptions and unresolved gaps
-- Earlier confusion: symbolic links refer to an inode directly; corrected to pathname-based resolution; delayed recall pending.
-- Earlier arithmetic slip when comparing file counts/inode allocation; independently recheck.
-- Directory execute permission and known-name traversal require retesting.
-- Deleted-open files, descriptors versus RAM, df versus du, inode exhaustion and executable mappings require practical recall.
-- Sticky bit question, ownership/group tools, umask and special permissions are outstanding.
-
-## Practical evidence and status
-- No learner-executed lab or Hermes lab output has been supplied. L01 remains R; L02–L05 remain U.
-- Planned seven-day sprint uses one disposable synthetic Linux application server. No lab setup or execution is verified.
+## Current learning state
+- Last concept evidence dated 2026-12-12: ordinary ownership/permission classes, filesystem hierarchy, basic hard links, directory deletion permissions and least-privilege intent discussed.
+- Historical gaps: symlink pathname resolution, directory traversal, inode allocation/exhaustion, deleted-open files and descriptors vs RAM, df vs du; sticky bit and special permissions not assessed.
+- L01 remains R; L02–L05 and new S03–S07 remain U. No new practical evidence, lab setup, recruitment eligibility or Hindsight ingestion confirmed.
 
 ## Working method
-- ChatGPT teaches and assesses; Hermes prepares isolated labs and executes approved tests. The learner makes troubleshooting decisions; agent-generated output does not establish learner mastery.
-- Hermes uses a replaceable local/offline model. The learner imports compact session records into the project-specific cybersecurity Hindsight bank; ingestion is not independently confirmed.
+- ChatGPT or Hermes can tutor and assess; Hermes sets up isolated labs and runs learner-directed commands. Learner must make diagnostic/security decisions and explain actual findings.
+- Use concise factual session memories for the project-specific Hindsight bank, and maintain evidence and dated review PRs in Git.
 
 ## Next action
-Answer the sticky-bit diagnostic without notes, predict hard-link versus symlink outcomes, ask Hermes to prepare the isolated VM and scratch lab, then submit sanitized observations for assessment. Revisit pending L01 gaps before progressing to users/groups and services.
+Resume pending sticky-bit and link/directory diagnostic; ask Hermes to prepare the disposable Linux VM and collect sanitised practical evidence. Do not advance skill status until assessment supports it.

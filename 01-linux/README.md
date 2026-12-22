@@ -7,3 +7,6 @@ Goal: independent administration and troubleshooting at intermediate level, not 
 - L04: packages, disk usage, mounts, storage basics, memory, CPU, I/O.
 - L05: SSH/key concepts, environment, socket/port diagnostics and service troubleshooting.
 Start with the baseline lab; expand notes per skill using the templates. Use a personal Linux VM or WSL where appropriate; systemd features depend on the environment. Do not test against work systems from this repo.
+
+## Defensive cybersecurity outcome
+Apply least privilege, dedicated service identities, secure file ownership and ACLs, SSH hardening, service/log investigation, package patch awareness, backup/restore and audit evidence. Practice safe failure/recovery in an isolated VM. The proposed Week 1 seven-day security sprint is tracked in PR #3 until merged; prior assessments remain unchanged.

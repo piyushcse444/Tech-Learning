@@ -1,2 +1,2 @@
 # Integrated learning projects
-Start with the Java Kubernetes lab; add CI/CD and security incrementally. The AI tutor project is optional and should solve real learning friction, not delay learning. Projects use only synthetic data and personal infrastructure.
+Start with the isolated Linux security sprint; add private network, identity, vulnerability review and incident monitoring. Extend the same synthetic app to cloud/container/Kubernetes and secure CI/CD only after foundations. The AI tutor project is optional and should solve real learning friction, not delay learning. Projects use only synthetic data and personal infrastructure.
