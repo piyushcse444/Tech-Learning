@@ -9,6 +9,7 @@ df -h .
 df -i .
 du -sh .
 du -sh /var/log
+du -h ~ --max-depth=1
 lsof +L1
 sudo lsof +L1
 ls -ld / /home /root /etc /opt /var /tmp /usr /bin /proc /dev
