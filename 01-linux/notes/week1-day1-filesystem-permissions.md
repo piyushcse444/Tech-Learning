@@ -1,75 +1,202 @@
-# Week 1, Day 1 — Linux files, links, hierarchy and permissions
+# 🐧 Week 1, Day 1 — Linux files, links, hierarchy and permissions
 
-Study checkpoint: 2026-12-12 | Skills: L01, introductory L02/L04/L05/S01.
-Scope: concepts discussed and oral/text assessment only; no learner terminal output or delayed practical validation received. Examples are synthetic and intended for personal Linux/WSL labs. Sticky bit is the next lesson, not completed.
+> **Study checkpoint:** 2026-12-12 · **Skills:** L01 (primary), introductory L02 / L04 / L05 / S01  
+> **Visual revision:** 2026-12-23 · **Status:** L01 needs revision; no independent lab or delayed recall verified.
+
+Learn what Linux does, **why** it does it, and how to investigate it in an isolated security lab. You do not need to memorize every command.
+
+## 🧭 Your mental map
+
+```mermaid
+flowchart TD
+    A["📂 File name"] --> B["🧾 Inode / metadata"]
+    B --> C["💾 Data blocks"]
+    D["👤 User & groups"] --> E["🔐 Access checks"]
+    E --> A
+    F["⚙️ Running process"] --> G["📎 Open file descriptor"]
+    G --> B
+```
+
+| If you want to understand… | Start here |
+|---|---|
+| What a filename really points to | [Inodes](#1-filesystem-inodes-and-data-blocks) |
+| Why a backup and the original behave differently | [Links](#2-hard-links-and-symbolic-links) |
+| Why an upgrade does not change a running app | [Version management](#3-symlinks-for-software-version-management) |
+| Why deleting a log may not free space | [File descriptors](#4-file-descriptors-unlink-and-disk-space) |
+| Why disk reports free space but creation fails | [Inode exhaustion](#5-inode-exhaustion) |
+| Where Linux keeps applications, config and logs | [Hierarchy](#6-linux-filesystem-hierarchy) |
+| Why applications run as separate users | [Least privilege](#7-principle-of-least-privilege) |
+| Who can read, write or execute | [Permissions](#8-ordinary-permissions-owner-group-and-others) |
+| Why a read-only file can still be deleted | [Directory permissions](#9-directory-permissions-are-different) |
+| Practice and track your progress | [Lab](#10-practical-lab--planned-not-performed-by-learner-yet) · [Checkpoint](#11-checkpoint) |
+
+**Reading pattern:** 👁️ Look at the diagram → 🧠 predict what happens → ⌨️ investigate in the lab → 🛡️ connect it to security. All inode numbers, outputs and application scenarios below are illustrative unless explicitly marked as historical evidence.
+
+---
 
 ## 1. Filesystem, inodes and data blocks
 
-A Linux filesystem organizes names, metadata and content separately. For a typical ext4 regular file:
+### 👁️ What actually happens when you open a file?
 
-```text
-Directory entry: app.log -> inode 1024
-                              |
-                              +-- type, owner UID, group GID, mode
-                              +-- size, timestamps, hard link count
-                              +-- mapping to filesystem data blocks/extents
-                                                   |
-                                                   +-- file contents
+```mermaid
+flowchart TD
+    P["📂 Directory entry<br/>app.log → 1024"] --> I["🧾 Inode #1024<br/>Owner, group, permissions<br/>Size, time, link count"]
+    I --> D["💾 Data block mapping"]
+    D --> C["File contents<br/>Application started"]
+    classDef name fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef meta fill:#fef3c7,stroke:#d97706,color:#451a03
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#052e16
+    class P name
+    class I,D meta
+    class C data
 ```
 
-The directory entry associates a name with an inode number in that filesystem. An absolute path is resolved component by component through directories (and mount points or symlinks as applicable). Inodes are unique within a filesystem, not globally; an inode does not generally store the filename or absolute path. An inode is metadata, not the file content itself (some filesystems can store small payloads inline). Filesystem block addresses are logical; SSD controllers can remap physical flash locations.
+| Component | Think of it as | Contains |
+|---|---|---|
+| 📂 Directory entry | Index entry | Name → inode number |
+| 🧾 Inode | File identity record | File type, UID, GID, mode, timestamps, size, links, block mapping |
+| 💾 Blocks | Storage | Actual file content |
 
-- Creating a nonexistent empty file with `touch` allocates an inode and directory entry. Usually no regular-file data blocks are needed yet; metadata still consumes space. Touching an existing file updates timestamps instead.
-- Writing data allocates blocks as required; delayed allocation, sparse files and filesystem features can change when and how much space is allocated.
-- Renaming a regular file within one filesystem normally changes directory entries, not its inode or data blocks. Across filesystems, `mv` normally copies and removes the source.
-- `ls -li` displays inode numbers, mode, link count and other listing fields. `stat` shows metadata including size, allocated blocks and timestamps.
+**Mental model:** A filename is a label. An inode identifies the file within its filesystem. Blocks hold the content.
+
+<details>
+<summary>🔍 What changes when a file is created, written or renamed?</summary>
+
+| Action | Directory entry | Inode | Content blocks |
+|---|---|---|---|
+| Create an empty file | New name | New inode | Usually no regular-file data blocks yet |
+| Write content | Same | Metadata updates | Allocated as needed |
+| Rename on same filesystem | Name changes | Normally same | Normally same |
+| Move across filesystems | Copy then remove (normally) | New destination inode | Copied as needed |
+
+- `touch` on an existing file updates timestamps rather than creating a new inode.
+- An inode number is unique **within a filesystem**, not globally. Names and absolute paths are generally not stored in the inode.
+- Linux resolves a path one component at a time, crossing mounts and following symbolic links where applicable.
+- Metadata uses space even for empty files. Sparse files, delayed allocation and inline data can change allocation behavior.
+- Filesystem block addresses are logical; SSD controllers may remap physical flash.
+
+</details>
+
+### ⌨️ Inspect the evidence
+
+| Command | Look for |
+|---|---|
+| `ls -li app.log` | Inode number, permission string, hard-link count |
+| `stat app.log` | Size, allocated blocks, inode, ownership, timestamps |
+
+> [!TIP]
+> A same-filesystem rename normally changes the name, not the file identity. Compare inode numbers alongside the filesystem identity.
+
+---
 
 ## 2. Hard links and symbolic links
 
-A hard link is another directory entry naming the same inode. There is no privileged "original" name. A symbolic link is a distinct file with its own inode and a stored target path; a relative target is interpreted relative to the directory containing the symlink.
+### 👁️ One file, three names
+
+```mermaid
+flowchart TD
+    O["📄 original.txt"] --> I["🧾 inode 1024<br/>link count = 2"]
+    H["📄 hard.txt"] --> I
+    S["🔗 soft.txt<br/>separate inode 1025"] -. "stored pathname" .-> O
+    I --> C["💾 Hello Linux"]
+    classDef hard fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef soft fill:#fef3c7,stroke:#d97706,color:#451a03
+    classDef content fill:#dcfce7,stroke:#16a34a,color:#052e16
+    class O,H,I hard
+    class S soft
+    class C content
+```
+
+- **Hard link:** another directory entry for the same inode; no privileged original name.
+- **Symbolic link:** a separate file containing a target pathname; a relative target is resolved relative to the symlink's directory.
+
+### 💥 Delete the original name, then recreate it
+
+| Before deletion | After deleting the name | After recreating the name |
+|---|---|---|
+| original → inode 1024 | ❌ original missing | original → new inode 2048 |
+| hard → inode 1024 | hard → inode 1024 | hard → inode 1024 |
+| soft → original | ⚠️ dangling | soft → original → inode 2048 |
+
+```mermaid
+flowchart TD
+    H["📄 hard.txt"] --> I["🧾 old inode 1024<br/>link count = 1"]
+    I --> OLD["Hello Linux"]
+    S["🔗 soft.txt"] -. "pathname" .-> O["📄 recreated original.txt"]
+    O --> N["🧾 new inode 2048"]
+    N --> NEW["Hello Kubernetes"]
+    classDef old fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef fresh fill:#dcfce7,stroke:#16a34a,color:#052e16
+    class H,I,OLD old
+    class O,N,NEW fresh
+```
+
+### ⚖️ Compare the rules
 
 | Property | Hard link | Symbolic link |
 |---|---|---|
-| Reference | Same inode | Target pathname |
-| Target inode link count | Increases by one | Unchanged |
-| Additional 20 GB for a 20 GB source? | No, just directory metadata | No, only link metadata/payload |
-| Can cross filesystems? | No | Yes |
-| Can refer to directory? | Generally prohibited | Yes |
-| Can refer to a missing target? | No | Yes |
-| Target pathname renamed/deleted | Other hard links remain valid | May become dangling |
-| Target pathname recreated | Still names old inode | Resolves new file |
+| Points to | Same inode | Pathname |
+| Original inode's link count | +1 | Unchanged |
+| Duplicates 20 GB of content? | ❌ No | ❌ No |
+| Crosses filesystems? | ❌ No | ✅ Yes |
+| Links to a directory? | Generally no | ✅ Yes |
+| Can refer to a missing target? | ❌ No | ✅ Yes |
+| Original path removed | Other names still work | May dangle |
+| Original path recreated | Still old inode | Resolves new file |
 
-Example (assuming independent names and a normal local Linux filesystem):
+> [!IMPORTANT]
+> In-place modification is different from replacing a file. If you overwrite the existing inode, all names that resolve to it see the change. If an editor replaces it with a new inode, hard links keep referring to the old one. A hard link is **not** an independent backup.
+
+<details>
+<summary>⌨️ Example commands (for revision after your attempt)</summary>
+
+Inside a fresh personal scratch directory:
 
 ```bash
 echo "Hello Linux" > original.txt
 ln original.txt hard.txt
 ln -s original.txt soft.txt
 ls -li
+readlink soft.txt
 ```
 
-If original and hard link share inode 1024, its link count is 2. The symlink has another inode and stores the path original.txt. Removing original.txt decrements the old inode count to 1. hard.txt still works; soft.txt fails because its pathname is missing. Recreating original.txt allocates a different inode while the old inode remains linked.
+Predict and then test what happens after removing and recreating `original.txt`. The full guided example is in [section 10](#10-practical-lab--planned-not-performed-by-learner-yet).
 
-| Stage | original.txt | hard.txt | soft.txt |
-|---|---|---|---|
-| Initial | Hello Linux | Hello Linux | Hello Linux |
-| After rm original.txt | Missing | Hello Linux | Dangling |
-| After echo "Hello Kubernetes" > original.txt | Hello Kubernetes | Hello Linux | Hello Kubernetes |
+</details>
 
-If instead you overwrite an existing original.txt in place with shell redirection, all three names initially resolve to the same file and see the new content. If an editor or deployment tool replaces the file by renaming a new inode over the old path, hard links keep referring to the old file. A hard link is not an independent backup: in-place corruption or modification affects every hard link.
+---
 
 ## 3. Symlinks for software version management
 
-Keep separate installed directories and select one via a symlink:
+Imagine you have several Java installations, but your launch scripts use one stable path.
 
-```text
-/opt/java/current -> /opt/java/jdk-17
-/opt/java/jdk-17/
-/opt/java/jdk-21/
-/opt/java/jdk-25/
+```mermaid
+flowchart TD
+    S["Launch script<br/>/opt/java/current/bin/java"] --> C["🔗 current"]
+    C --> J17["JDK 17<br/>selected before upgrade"]
+    C -. "switch link" .-> J21["JDK 21<br/>selected afterwards"]
+    J25["JDK 25<br/>installed, not selected"]
 ```
 
-After checking that current is a symlink (not a real directory), GNU Linux commands can switch it:
+```text
+/opt/java/
+├── jdk-17/
+├── jdk-21/
+├── jdk-25/
+└── current -> /opt/java/jdk-17
+```
+
+| Before | After switching to JDK 21 |
+|---|---|
+| New launch → JDK 17 | New launch → JDK 21 |
+| Already-running JVM → JDK 17 | Already-running JVM normally stays on JDK 17 |
+
+**Why?** The process has already loaded executable/library mappings. Changing a pathname does not replace a running process's mappings. Later pathname lookups can still see the new target. More on this in L02.
+
+<details>
+<summary>⌨️ GNU/Linux example (only in a personal lab or an approved change)</summary>
+
+First confirm `current` is a symlink, not a real directory. For the initial example, assume it does not exist and the JDK directories are already installed:
 
 ```bash
 ln -s /opt/java/jdk-17 /opt/java/current
@@ -78,110 +205,293 @@ ls -l /opt/java/current
 /opt/java/current/bin/java -version
 ```
 
--s makes a symlink, -f replaces the destination, -n avoids dereferencing a destination symlink to a directory, -T treats the destination as a single filename (GNU). The first command assumes current is absent. Use a personal lab or approved change procedure; a simple link replacement is not guaranteed to be an atomic rollout.
+| Flag | Meaning |
+|---|---|
+| `-s` | Symbolic link |
+| `-f` | Replace existing destination as appropriate |
+| `-n` | Do not dereference a destination symlink to a directory |
+| `-T` | Treat destination as a single filename (GNU) |
 
-Already-running JVMs do not automatically upgrade when the link changes. The executable and libraries are mapped into process virtual memory when loaded. New launches through current resolve the new path; existing processes normally continue with the old executable. Later path lookups can still be affected. Full process loading, paging and mappings are deferred to L02.
+A simple symlink replacement is not a guarantee of an atomic application rollout.
+
+</details>
+
+---
 
 ## 4. File descriptors, unlink and disk space
 
-A process opens a file and receives an integer file descriptor (FD). The kernel tracks open file descriptions, including offsets and access flags, which reference the file.
+### 👁️ Two different ways to reach the same file
 
-```text
-Process FD table -> open file description -> file/inode -> data blocks
-Directory entry ----------------------------^
+A **file descriptor (FD)** is a small integer returned when a process opens a file. The kernel uses it to track an open reference, including offset and access flags through an open file description.
+
+```mermaid
+flowchart TD
+    P["⚙️ Java process"] --> FD["FD 5"]
+    FD --> K["Kernel open file description<br/>offset + access flags"]
+    K --> I["🧾 inode 1024"]
+    N["📂 app.log directory entry"] --> I
+    I --> B["💾 Log data"]
 ```
 
-Removing the last directory entry sets the hard link count to zero. If an application still has the file open, it can keep reading/writing it; storage remains allocated until the last relevant reference is released (including mappings where applicable). Opening a 10 GB file does not require loading all 10 GB into RAM: cached/buffered pages are distinct from disk allocation.
+### 💥 Why deleting a log does not necessarily free space
 
-Example: a running Java service keeps a 10 GB log open after rm. The filename disappears, but disk space is not released. Diagnose using `lsof +L1` (may require sudo; permissions and namespaces affect visibility). Prefer an approved application log-reopen/rotation operation or controlled restart if necessary, not indiscriminate process killing. Do not delete live production logs as a routine space recovery procedure.
+```mermaid
+flowchart TD
+    A["rm removes app.log name"] --> B["Link count becomes 0<br/>if last name removed"]
+    B --> C{"Still referenced<br/>by process?"}
+    C -- Yes --> D["⚠️ Log blocks remain allocated"]
+    C -- No --> E["✅ Storage can be reclaimed"]
+    D --> F["Last reference released<br/>including relevant mappings"]
+    F --> E
+    classDef alert fill:#fef3c7,stroke:#d97706,color:#451a03
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#052e16
+    class D alert
+    class E ok
+```
 
-### df vs du
+Opening a 10 GB log does **not** mean all 10 GB is in RAM. Disk allocation, cached pages and process memory are different.
 
-| Command | Meaning |
+### 📊 df vs du
+
+| `df -h` | `du -sh` |
 |---|---|
-| df -h | Filesystem allocation and available space, human-readable |
-| df -h . | Allocation on the filesystem containing current directory |
-| du -sh /var/log | Total allocated space of reachable entries under /var/log, human-readable |
-| df -i . | Inode totals/usage/free for current filesystem |
+| Whole filesystem's allocation | Allocated space reachable through names in the selected directory |
+| Counts still-allocated deleted-open storage | Ordinary traversal cannot see the missing name |
+| Example: `df -h .` | Example: `du -sh .` |
 
-df uses filesystem statistics; du traverses named files and directories, normally counting allocated blocks and avoiding double-counting hard links within one invocation. Deleted-but-open files still occupy disk space but cannot normally be found by ordinary du traversal. Other differences can arise from metadata, reserved blocks, mount boundaries, permissions, sparse files and filesystem sharing. Compare the same scope, not a directory total against an unrelated mount.
+If someone deletes a large log that a Java process still has open, `df` can still report the space as used while `du` no longer finds that log.
+
+**Investigate:** `lsof +L1` can list open files with link count below 1. Visibility depends on permissions and namespaces; elevated access may be necessary in an authorized environment.
+
+> [!WARNING]
+> A difference between df and du is a clue, not proof of deleted-open files. Check the same filesystem and scope. Metadata, reserved blocks, mount boundaries, access permissions, sparse/shared files and hard-link accounting also matter. Recover using approved log rotation/reopen or a controlled restart if appropriate; do not blindly kill processes or delete live logs.
+
+---
 
 ## 5. Inode exhaustion
 
-An ext4 filesystem can have free data blocks but no available inodes. Creating a new regular file then fails with "No space left on device" even if df -h shows free storage. First verify the correct filesystem (`df -h .`); then check `df -i .`. Other causes exist, so treat this as a diagnosis to verify rather than a universal rule.
+### 🧾 Two separate limits
 
-Ext4 normally provisions inode capacity at filesystem creation; other filesystems may allocate inodes dynamically. Millions of independent tiny cache/session/temp files can consume all inodes. Ten independent files need ten file inodes; one million independent files need one million file inodes (100,000 times more), excluding directory and filesystem overhead. Hard-linked names do not each consume a new file inode.
+```mermaid
+flowchart TD
+    A["New file request"] --> B{"Free inode?"}
+    B -- No --> X["❌ No space left on device"]
+    B -- Yes --> C{"Required storage<br/>available?"}
+    C -- No --> X
+    C -- Yes --> D["✅ File creation can proceed<br/>if other checks pass"]
+    classDef bad fill:#fee2e2,stroke:#dc2626,color:#450a0a
+    classDef good fill:#dcfce7,stroke:#16a34a,color:#052e16
+    class X bad
+    class D good
+```
+
+**Illustrative situation, not real lab output:**
+
+| Resource | Total | Used | Free | Status |
+|---|---:|---:|---:|---|
+| Disk blocks | 100 GB | 20 GB | 80 GB | 🟢 Space available |
+| Inodes | 100,000 | 100,000 | 0 | 🔴 Exhausted |
+
+Millions of tiny independent files (e.g. caches) can use all inodes while leaving most data blocks free.
+
+- `df -h .` → storage allocation.
+- `df -i .` → inode count and availability.
+- Ten independent files use ten file inodes; one million independent files use one million file inodes, **100,000× more**, excluding directory/filesystem overhead. Hard-linked names share an inode.
+- Ext4 normally provisions inode capacity at creation; other filesystems may allocate inodes dynamically.
+
+> [!CAUTION]
+> Never deliberately fill a real host filesystem or exhaust its inodes. Use a bounded disposable fixture. A full inode table is only one possible cause of an ENOSPC error.
+
+---
 
 ## 6. Linux filesystem hierarchy
 
-| Path | Typical purpose |
-|---|---|
-| / | Root of the filesystem namespace |
-| /home | Regular users' home directories (convention) |
-| /root | Root user's home, not the root of the filesystem |
-| /etc | Host/application configuration |
-| /opt | Add-on or third-party software |
-| /var | Variable data: logs, caches, state, spool |
-| /var/log | Logs |
-| /var/lib | Persistent application/system state |
-| /tmp | Temporary files; may be cleaned automatically |
-| /usr | Installed programs, libraries and shared data |
-| /bin | Essential commands; often a symlink to /usr/bin on modern systems |
-| /proc | Virtual process and kernel information |
-| /dev | Device nodes and special devices |
-
-These are conventions rather than universal requirements. Synthetic Spring Boot deployment:
+### 🗺️ A map of Linux
 
 ```text
-/opt/myapp/application.jar
-/etc/myapp/application.yml
-/var/log/myapp/application.log
-/var/lib/myapp/              # state
-/tmp/                        # short-lived data
+/
+├── home/       👤 Regular users
+├── root/       👑 Root user's home
+├── etc/        ⚙️ Configuration
+├── opt/        📦 Add-on software
+├── var/
+│   ├── log/    🧾 Logs
+│   └── lib/    💾 Persistent application state
+├── tmp/        ⏳ Temporary files
+├── usr/        🛠️ Programs, libraries, shared data
+├── bin/        🔗 Essential commands (often -> /usr/bin)
+├── proc/       ⚙️ Virtual process and kernel information
+└── dev/        🔌 Device nodes and special files
 ```
 
-Separating binaries, configuration, logs and state makes upgrades, retention, backup and access control easier.
+**`/` is the root of the filesystem. `/root` is root user's home directory.** These locations are conventions, not inflexible rules. Temporary files may be cleaned automatically.
+
+### ☕ Where would a Spring Boot application keep its files?
+
+| Location | Purpose |
+|---|---|
+| `/opt/myapp/application.jar` | 📦 Application binary |
+| `/etc/myapp/application.yml` | ⚙️ Configuration |
+| `/var/log/myapp/application.log` | 🧾 Logs |
+| `/var/lib/myapp/` | 💾 Persistent state |
+| `/tmp/` | ⏳ Short-lived data |
+
+Separating binaries, config, logs and state makes upgrades, backup, retention and access control easier. This is a fictional example.
+
+---
 
 ## 7. Principle of least privilege
 
-A dedicated runtime identity (appuser) should be able to read its JAR/config, and write logs/state only where needed. A separate administrator/deployer identity owns and manages binaries/configuration. Both file and parent directory permissions matter: a runtime user that can write and traverse the installation directory may replace a read-only JAR.
+### 👤 First, who is a service account?
 
-YAML is read/interpreted by an application, not normally executed by Linux. Unapproved configuration changes can change application behavior, weaken security or prevent startup. A JAR can contain executable Java bytecode; java -jar reads it, so the JAR itself does not require the Unix execute bit. Restrict integrity-sensitive file and directory writes.
+A **user** is an identity to which Linux assigns permissions. A **group** connects multiple users for shared access. A **service account** is an identity used to run an application or background process, instead of using a human's everyday account.
+
+Imagine a synthetic Spring Boot app running as `appuser`:
+
+```mermaid
+flowchart TD
+    D["👤 deployer<br/>manages releases"] --> X["📦 Application JAR"]
+    D --> Y["⚙️ Config"]
+    A["⚙️ App process<br/>runs as appuser"] -- "read" --> X
+    A -- "read" --> Y
+    A -- "write where required" --> L["🧾 Log / state directories"]
+```
+
+| Asset | Deployer / admin | Runtime account |
+|---|---|---|
+| App JAR | Manage | Read, not modify |
+| Config | Manage | Read, not modify |
+| Logs and state | Approved management | Only necessary access |
+
+> [!IMPORTANT]
+> Least privilege means giving each identity **only** the access needed for its task. If the app is compromised, limited privileges can reduce its impact. Check both file and parent directory permissions.
+
+- YAML is usually read/interpreted by an app, not executed as a Linux program.
+- `java -jar application.jar` reads the JAR; the JAR file itself need not have the Unix execute permission.
+- A writable installation directory can allow replacement of a read-only JAR (see section 9).
+
+This identity introduction is a preview, not a completed assessment of users/groups or service management.
+
+---
 
 ## 8. Ordinary permissions: owner, group and others
 
-Example:
+### 👁️ Decode a real-looking listing
 
 ```text
--rw-r----- 1 root appgroup 2048 Dec 11 application.yml
+-rw-r-----  1  root  appgroup  2048  Dec 11  application.yml
+
+Break it into four pieces:
+┌──────┬───────┬───────┬────────┐
+│ Type │ Owner │ Group │ Others │
+├──────┼───────┼───────┼────────┤
+│  -   │  rw-  │  r--  │  ---   │
+│ file │   6   │   4   │   0    │
+└──────┴───────┴───────┴────────┘
+Owner name: root  |  Group name: appgroup
 ```
 
-First character is the file type (- regular, d directory, l symlink); following nine characters are owner/group/others triples rwx. On ordinary discretionary access checks, Linux selects owner if effective UID matches; otherwise matching group (including supplementary groups); otherwise others. The classes are not added together. ACLs and other controls may change the effective result. Root/capabilities can bypass many discretionary checks.
+The first character is the type (`-` file, `d` directory, `l` symbolic link); the next nine characters form **three groups of three**.
 
-| Bit | Value |
-|---|---:|
-| r | 4 (100) |
-| w | 2 (010) |
-| x | 1 (001) |
-| - | 0 |
+| Identity class | Read (4) | Write (2) | Execute (1) | Octal |
+|---|:---:|:---:|:---:|:---:|
+| Owner | ✅ | ✅ | ❌ | 6 |
+| Group | ✅ | ❌ | ❌ | 4 |
+| Others | ❌ | ❌ | ❌ | 0 |
 
--rw-r----- = 640 = 110 100 000. Owner read/write; matching group read; others none. 755 = 111 101 101. 644 = owner read/write, group/others read. chmod changes mode, not ownership; avoid granting 777 simply to solve access problems.
+`640 = 110 100 000` in binary.
+
+| Mode | Owner | Group | Others |
+|---|---|---|---|
+| 755 | rwx | r-x | r-x |
+| 644 | rw- | r-- | r-- |
+| 640 | rw- | r-- | --- |
+
+### 🔐 Which three bits apply to me?
+
+```mermaid
+flowchart TD
+    U["Process wants file access"] --> O{"Effective UID<br/>matches owner?"}
+    O -- Yes --> P["Use owner bits"]
+    O -- No --> G{"File group matches<br/>a process group?"}
+    G -- Yes --> Q["Use group bits"]
+    G -- No --> R["Use others bits"]
+```
+
+The classes are **not added together**. This is the ordinary mode-bit rule; ACLs, Linux capabilities, root and additional security policies can change effective access.
+
+`chmod` changes permission bits, not ownership. Avoid setting everything to `777` just to make an error disappear.
+
+---
 
 ## 9. Directory permissions are different
 
+### 🚪 Think of a directory as a room containing a list of names
+
 | Bit | Regular file | Directory |
 |---|---|---|
-| r | Read file contents | Enumerate entry names |
-| w | Modify contents | Modify entries, normally with x |
-| x | Execute program (subject to other requirements) | Search/traverse entries |
+| r (4) | 👁️ Read contents | 📋 List entry names |
+| w (2) | ✏️ Modify contents | ➕ Modify entries (normally needs x too) |
+| x (1) | ⚙️ Execute, subject to other checks | 🚪 Search/traverse entries |
 
-With directory r but no x, names may be listed but cd and access by name fail; ls -l may show missing metadata. With x but no r, a known entry may be accessed if the file permits it, but directory listing is denied. All ancestor directories need traversal permission. To create, unlink or rename ordinary entries, a user generally needs w+x on the parent directory (both parents for a rename across directories). File write permission is not required to unlink a file; sticky bit, immutable flags, read-only mounts, ACLs and security policy can impose further restrictions.
+### 🔎 Why can I list names but not open a file?
 
-Practical security consequence: giving an application r-- on its JAR but w+x on the parent directory is not sufficient to protect the JAR from replacement.
+```mermaid
+flowchart TD
+    A["📂 Directory"] --> R{"Read (r)?"}
+    R -- Yes --> N["Can enumerate names"]
+    R -- No --> L["Cannot enumerate names"]
+    A --> X{"Search (x)?"}
+    X -- Yes --> M["Can access a known name<br/>subject to file and ancestor checks"]
+    X -- No --> P["Cannot resolve name<br/>or enter directory"]
+```
+
+| Effective directory rights | Plain ls names | Access known file name* | Modify ordinary directory entries** |
+|---|:---:|:---:|:---:|
+| r-- | ✅ | ❌ | ❌ |
+| --x | ❌ | ✅ | ❌ |
+| r-x | ✅ | ✅ | ❌ |
+| -wx | ❌ | ✅ | ✅ |
+| rwx | ✅ | ✅ | ✅ |
+
+\* Assuming the referenced file and ancestors permit access.  
+\** Assuming ordinary permissions and no additional restrictions; not limited to one's own entries unless additional rules (such as sticky bit) apply.
+
+Without directory search permission, `ls -l` may list names but cannot fetch their metadata, so it may show question marks such as `-?????????` and errors.
+
+### 💥 The read-only file trap
+
+```mermaid
+flowchart TD
+    A["📂 Parent directory<br/>w + x granted"] --> B["📄 read-only app.jar<br/>file mode r--"]
+    C["👤 Runtime account"] -- "write contents in place?" --> D["❌ Not allowed by file mode"]
+    C -- "remove directory entry?" --> E["⚠️ May be allowed by parent mode"]
+    E --> F["File integrity is not guaranteed<br/>by read-only mode alone"]
+    classDef warn fill:#fef3c7,stroke:#d97706,color:#451a03
+    class E,F warn
+```
+
+Creating, unlinking or renaming normally requires **w + x on the parent directory** (both parents for a cross-directory rename). The file's own write bit is not required to unlink it. All ancestors must allow traversal.
+
+Sticky bit, immutable flags, read-only mounts, ACLs and security policy may impose further restrictions. Sticky bit is the next new topic; it has not been assessed.
+
+---
 
 ## 10. Practical lab — PLANNED (not performed by learner yet)
 
-Use a fresh disposable directory on personal Linux/WSL, preferably its native Linux filesystem. No production data, sudo or destructive shared-system operations.
+**Start small.** Use a fresh disposable directory on personal Linux/WSL, preferably its native Linux filesystem. No production data or sudo. Hermes can prepare the exercises, but you should decide and execute commands yourself.
+
+| Exercise | Your task | Evidence to collect |
+|---|---|---|
+| 1 — Links | Compare a regular file, hard link and symbolic link | Inode numbers, link count and contents |
+| 2 — Directory modes | Change permissions on your own disposable directory; predict listing versus access | Actual command output |
+| 3 — Open FD | Open a small scratch file, unlink its name, investigate its remaining open reference | Before/after observations |
+| 4 — Inodes and allocation | Compare storage and inode statistics | Output for the same filesystem |
+
+Do one exercise at a time. Do not attempt a combined enterprise incident until you can explain the individual concepts. No actual lab results have been recorded here.
+
+<details>
+<summary>🧪 Optional guided link example — open only after attempting</summary>
 
 ```bash
 lab=$(mktemp -d)
@@ -204,14 +514,30 @@ df -i .
 du -sh .
 ```
 
-Expected: hard.txt retains Hello Linux; soft.txt initially fails, then reads Hello Kubernetes after recreation. Compare old and new inode numbers and counts. Record actual results, not just expected outputs.
+**Expected, not observed:** hard.txt retains Hello Linux; soft.txt initially fails, then reads Hello Kubernetes after recreation. Compare inode numbers and link counts. Clean up only your own scratch files.
 
-Optional directory exercise (ordinary non-root user, same disposable lab): create a directory and a dummy readable file, remove only directory x, test listing versus traversal, restore x, set file read-only and test unlink with parent w+x. For FD practice, open a small scratch file with a Bash FD, unlink its path, read the still-open FD and close it. Full commands are in the quick command file. These are suggested experiments, not observed outcomes.
+For the optional directory exercise, use an ordinary non-root user. Remove directory x, test listing vs traversal, restore x, then test unlink of a read-only scratch file with parent w+x. For FD practice, open a small Bash file descriptor, remove the path, read via the FD, then close it. See [quick commands](../quick-command.md) after trying independently.
+
+</details>
+
+---
 
 ## 11. Checkpoint
 
-Demonstrated correct reasoning in conversation: same-filesystem rename, hard link counts and in-place shared updates, number of files versus inodes after explanation (one arithmetic slip), /home and /root, deployment path layout, least privilege intent, normal rwx/octal classes and deletion via writable/searchable parent.
+**Historical assessment — 2026-12-12.** This is a record of conversation-based understanding, not new practical evidence.
 
-Needs retrieval/retest: symlink target path versus inode (initially confused, later recognized path-based behavior); deleted-open files and RAM vs disk; df vs du; inode exhaustion; directory x and known-name access; runtime executable mapping vs FD; interpreting configuration vs executing code. Full L01 is not verified: ownership/user/group tools and special mode bits still pending. Sticky bit question at /tmp is the next unanswered topic.
+| ✅ Previously demonstrated in discussion | 🔁 Needs retrieval/retest |
+|---|---|
+| Same-filesystem rename | Symbolic link pathname vs inode (initially confused, later corrected) |
+| Hard-link counts and in-place shared updates | Deleted-open files, RAM vs disk, df vs du |
+| File count vs inodes after explanation (one arithmetic slip) | Inode exhaustion |
+| /home vs /root and deployment layout | Directory x and access to known names |
+| Least-privilege intent | Executable mappings vs FD; interpreting configuration vs executing code |
+| Normal rwx/octal classes and deletion via writable/searchable parent | Ownership, user/group tools and special mode bits (not yet completed) |
 
-Next: answer sticky bit question, then ownership, users/groups, umask, special permissions; run and report personal labs; continue L02–L04 and networking baseline. No independent practical or delayed recall evidence yet.
+**Current next step:** answer the pending sticky-bit question after revising ordinary permissions and learning/revisiting user/group prerequisites. Then ownership, user/group tools, umask and other special permissions; run and report personal labs before progressing to L02–L04 and the networking baseline.
+
+> [!NOTE]
+> This visual rewrite is documentation only. No independent practical or delayed recall evidence has been added, and no skill status has changed.
+
+[Linux overview](../README.md) · [Quick commands](../quick-command.md) · [Revision questions](../revision/questions.md) · [Progress registry](../../PROGRESS.md)
