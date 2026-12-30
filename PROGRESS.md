@@ -1,6 +1,6 @@
 # Progress — authoritative current state
 
-Updated: 2026-12-12 | Current position: Week 1, Day 1 Linux checkpoint (in progress)
+Updated 2026-12-30 | Week 1 · Days 1–2 studied (self-reported), practical check pending → Day 3 processes
 
 Status codes: U unassessed; C concept; G guided practice; I independent; V verified; R revision required. Prior self-reported exposure is not independently tested.
 
@@ -12,6 +12,9 @@ Status codes: U unassessed; C concept; G guided practice; I independent; V verif
 - Linux concept diagnostic started; written answers assessed. No learner-executed lab evidence or delayed recall has been recorded.
 
 ## Current focus
+
+- [x] Days 1–2 theory covered by learner report on 2026-12-30. L01 remains R pending evidence.
+- [ ] [20-minute revision](01-linux/revision/day1-day2.md) → [two short exercises and Day 3](01-linux/labs/revision-to-day3.md). Revisit only missed items.
 - [x] Read the study rules.
 - [x] Discuss filesystem/inodes, links, hierarchy and ordinary rwx permissions.
 - [ ] Retest symlinks, deleted-open files, inode exhaustion and directory traversal; answer sticky bit question.
@@ -25,7 +28,7 @@ Status codes: U unassessed; C concept; G guided practice; I independent; V verif
 ## Skill registry
 | ID | Skill | Status | Evidence link / date | Next review |
 |---|---|---|---|---|
-| L01 | Filesystem, permissions, users | R | [Partial concept assessment, 2026-12-12](01-linux/notes/week1-day1-filesystem-permissions.md#11-checkpoint) | 2026-12-13 |
+| L01 | Filesystem, permissions, users | R | [Partial concept assessment, 2026-12-12](01-linux/notes/week1-day1-filesystem-permissions.md#11-checkpoint) | 2026-12-30 |
 | L02 | Processes, signals, services, logs | U | — | — |
 | L03 | Shell, redirection, scripting | U | — | — |
 | L04 | Packages, storage, resource diagnostics | U | — | — |

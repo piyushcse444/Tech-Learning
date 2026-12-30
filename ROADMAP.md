@@ -14,6 +14,10 @@ Reach working/intermediate competence across Linux, networking, containers, Kube
 - Use ChatGPT as tutor throughout. AI side experiments are optional and outcome-driven.
 - Weekly outcomes, not rigid daily deadlines. A failed checkpoint changes the plan.
 
+## Current Week 1 schedule
+
+Use the [30 Dec–5 Jan practice plan](01-linux/labs/revision-to-day3.md) for this week. Days 1–2 move into a single review block, followed by Day 3 processes and a short networking and HTTP introduction. Carry untested tasks forward.
+
 ## Core weeks
 | Week | Linux / networking / platform focus | Practical project outcome | AI literacy (light parallel track) | English speaking outcome |
 |---|---|---|---|---|

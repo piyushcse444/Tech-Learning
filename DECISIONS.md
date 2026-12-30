@@ -10,5 +10,6 @@
 | 2026-12-06 | AI from day one, hobby optional | Practical tutor use without a second compulsory syllabus |
 | 2026-12-06 | English practice integrated into teach-back | Technical clarity matters more than grammar memorisation alone |
 | 2026-12-06 | Sanitised evidence only | Protect employer confidentiality and accurate interview claims |
+| 2026-12-30 | Combine Days 1–2 revision and move to Day 3 after practice | Learner reports prior study. Retain existing assessment until independent checks. |
 
 Future changes: date, old plan, new plan, reason, evidence, and effect on checkpoints.
