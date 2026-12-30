@@ -1,16 +1,18 @@
 ```bash
+stat application.log
+df -h .
+du -sh .
+du -h ~ --max-depth=1
+lsof -i :8003
+```
+
+```bash
 pwd
 ls -l
 ls -li
-stat application.log
 touch application.log
-df -h
-df -h .
 df -i .
-du -sh .
 du -sh /var/log
-du -h ~ --max-depth=1
-lsof -i :8003
 lsof +L1
 sudo lsof +L1
 ls -ld / /home /root /etc /opt /var /tmp /usr /bin /proc /dev
