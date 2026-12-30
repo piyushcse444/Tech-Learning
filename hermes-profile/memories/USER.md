@@ -1,0 +1,5 @@
+- Experienced Java/Spring Boot developer working in enterprise IT operations; learning defensive cybersecurity for regular PSU, public-sector bank and government specialist/technical roles.
+- Prioritises job stability, meaningful compensation growth and relevant professional experience; internal promotion remains an alternative.
+- Prefers Linux/networking, IAM, cloud security, DevSecOps, security monitoring, vulnerability management, incident response and information systems audit; specific depth track follows official recruitment evidence.
+- Prefers architecture, flows, troubleshooting and practical understanding over syntax memorisation; scenario-based labs and progressively difficult one-question-at-a-time assessment.
+- Uses local LLMs/Hermes for lab automation and Hindsight for learning memory. Verify actual recruitment eligibility before giving recommendations.

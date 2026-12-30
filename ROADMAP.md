@@ -1,60 +1,54 @@
-# Learning roadmap — flexible 16-week foundation
+# Cybersecurity learning roadmap — flexible 16-week foundation
 
-Version 1.0 | Starts when the first diagnostic is attempted (no artificial completion dates).
+Version 1.1 | Career focus: regular PSU, public-sector bank and government cybersecurity technical roles | Updated 2026-12-22
 
 ## Outcome
-Reach working/intermediate competence across Linux, networking, containers, Kubernetes, CI/CD, cloud and core security. Build one integrated fictional application deployment and troubleshoot it. AI fluency and English run throughout. This is a foundation, not a promise of mastery in 16 weeks. Extend up to 24 weeks if labs or recall are weak.
+Develop working intermediate foundations for defensive security engineering, IAM, cloud security, security operations and assurance. Build one fictional enterprise service, harden it, measure control effectiveness, troubleshoot faults and document audit-ready evidence. The roadmap supports relevant professional growth, not a promise of mastery, eligibility or employment in sixteen weeks.
 
-## Principles and sequencing
-- Linux and networking start together; Docker begins as soon as basic process/network concepts are understood.
-- Kubernetes and CI/CD have early exposure and then depth, because practical work requires them soon.
-- Security (identity, TLS, least privilege, supply chain) is integrated from week 1, not deferred.
-- Cloud concepts before a single hands-on provider (AWS or Azure); use local emulation or free/low-cost resources when possible and clean up billable resources.
-- Keep Java/Spring and basic SQL; no redundant full beginner programming course.
-- Use ChatGPT as tutor throughout. AI side experiments are optional and outcome-driven.
-- Weekly outcomes, not rigid daily deadlines. A failed checkpoint changes the plan.
+## Principles
+- Linux and networking first, security concepts integrated from day one. Week 1 is the pending seven-day Linux security sprint (PR #3); if its checkpoint fails, repeat weak labs before moving forward.
+- Prefer defensive engineering, investigation, architecture, access control and risk-based decisions to tool memorisation. Only practice on synthetic personal lab systems.
+- Study one cloud provider after vendor-neutral principles. Containers, Kubernetes and CI/CD are supporting security disciplines, not the primary career objective.
+- Governance and regulatory literacy are continuous; verify official current applicability and requirements rather than assuming every organisation follows the same rules.
+- Use Hermes for isolated lab setup and evidence collection, ChatGPT or Hermes for guided learning, Hindsight for curated memory. The learner owns reasoning. Retain existing skill IDs; new skills are unassessed.
+- Weekly outcomes rather than fixed deadlines; preserve a 20–25-hour sustainable budget and English practice.
 
 ## Core weeks
-| Week | Linux / networking / platform focus | Practical project outcome | AI literacy (light parallel track) | English speaking outcome |
-|---|---|---|---|---|
-| 1 | Linux files, permissions, processes, services, logs; IP, TCP/UDP basics | Baseline diagnostic; run a local service, explain process and port | Tutor prompts, evidence and handovers | Introduce yourself and explain a process |
-| 2 | Linux packages, Bash basics, filesystem/storage; subnetting, routes, DNS, HTTP | Trace a local request; explain a DNS result and failure | Ask for hints, lab rubric, feedback and compact notes | Explain DNS/request flow; present simple |
-| 3 | Proxies, load balancing, NAT, firewalls, TLS/PKI; Docker images/containers | Local toy app behind NGINX; containerise it; explain traffic flow | Context windows, structured outputs, source checking | Contrast proxy and reverse proxy; articles/prepositions |
-| 4 | Docker networks, volumes, image layers; Git and deployment basics | Reproducible two-container app, config and health check | Run a local model if interested; inputs, outputs, privacy | Describe steps in sequence |
-| 5 | Kubernetes architecture, API, nodes, namespaces, workloads | Deploy a toy application in a local cluster | Model weights, tokens, inference and quantisation | Explain Pod vs Deployment |
-| 6 | Services, DNS, endpoints, ingress; probes and resource requests | Expose and validate application; diagnose a safe service misconfiguration | Compare model outputs, latency and memory in a small experiment | Explain one incident in past tense |
-| 7 | ConfigMaps, secrets, RBAC, persistent storage, Helm basics | Parameterised deployment; demonstrate authorised access and rollback | Tool calling and agent permissions | Describe configuration trade-offs |
-| 8 | GitLab CI/CD stages, jobs, runners; artifacts and images | Build/test pipeline for a synthetic Java app | AI coding agent + shared API contract | Present pipeline in 2 minutes |
-| 9 | Registry/JFrog concepts, immutable tags/digests, scans and gates | Publish toy image to approved personal registry; test and deploy | MCP concepts and one safe read-only example | Explain a security gate and release flow |
-| 10 | Kubernetes operations, rollout, probes, events, capacity; safe rollback | Rehearse a failed release in local lab and recover | AI-assisted debugging with verification | Explain evidence and root cause |
-| 11 | Cloud compute, network, IAM, storage, virtualisation, shared responsibility | Design a fictional VPC/VNet architecture; optional small deployment | Hosted vs local inference and cost | Compare two architecture options |
-| 12 | Application/infra security: IAM, TLS, LDAP/OIDC concepts, secrets, baseline hardening | Secure a local toy service and verify expected access | RAG concepts and personal notes experiment if desired | Explain authentication vs authorisation |
-| 13 | Observability: logs, metrics, traces, health and alerting | Build a basic dashboard or log/metric view for toy workload | Safe tool-based summarisation with fake data | Explain a troubleshooting sequence |
-| 14 | Resilience: backups, restore, availability, RPO/RTO; DB/network failures | Restore synthetic data; document recovery and trade-offs | Fine-tuning/LoRA vs RAG; optional creative experiment | Present an availability design |
-| 15 | Integrated architecture, supply-chain review, governance, incident response | Review design and security controls; repair selected safe lab issues | Optional personal agent or app feature; test it | Mock interview with follow-ups |
-| 16 | Capstone, retrospective, certification and career checkpoint | Demonstrate independent deploy, explanation, validation, diagnosis and rollback | Review actual AI-assisted workflow improvements | 5-minute technical case study |
+| Week | Primary focus / skills | Practical outcome | Interview / assurance focus |
+|---|---|---|---|
+| 1 | Linux filesystem, users, access, processes, logs, shell, resources, SSH (L01–L05) | Disposable app server: ownership, least privilege, service, logs, backup, guarded private access; fault/recovery | Explain permissions, process vs service, evidence and root cause |
+| 2 | IP, CIDR, routing, TCP/UDP, DNS, HTTP (N01–N03) | Trace synthetic traffic; diagnose DNS, route and port faults | Describe end-to-end packet/request flow |
+| 3 | NAT, reverse proxy, firewall, segmentation, TLS/PKI (N03–N05, S01) | Private network and TLS-enabled synthetic service; verify allowed/denied access and trust failures | DMZ, WAF vs firewall, certificate chain, least exposure |
+| 4 | CIA, threat models, cryptography, IAM, MFA, RBAC, OIDC/LDAP, secrets (S01–S02) | Dedicated identities and synthetic identity provider; positive/negative access tests | Authentication vs authorisation, privilege, key lifecycle |
+| 5 | Host hardening and vulnerability lifecycle (L05, S03) | Baseline/patch/permission review, prioritised sample findings, remediation and retest | Risk, CVE/CVSS limitations, exception tracking |
+| 6 | Logging, SIEM concepts, alert triage and incident response (O01, S04) | Generate synthetic security events, correlate evidence, triage and document an incident | Detection, escalation, containment decisions and reporting |
+| 7 | Cloud fundamentals: compute, networks, storage, IAM, shared responsibility (C01–C02) | Design fictional VPC/VNet with least-privilege access; optional bounded cloud lab | Shared responsibilities, availability, cost and risk |
+| 8 | Cloud security (S05, C01–C02) | Review IAM/storage/network configurations, encryption/keys, logs, exposure; document and retest fixes | Cloud misconfiguration and control ownership |
+| 9 | Containers and Kubernetes basics (D01–D02, K01–K02) | Run synthetic app; observe workload identity, listening ports, images, network | Container vs VM, image trust, namespace boundaries |
+| 10 | Kubernetes security and operations (K03–K04) | RBAC, non-root workload, secrets, network policy and safe rollback | Verify least privilege and recover a failed deployment |
+| 11 | Secure delivery and software supply chain (P01–P03) | Build/test/scan synthetic Java artifact and image; gated approval, immutable version and rollback | SAST/SCA, secret scanning, registry trust, false positives |
+| 12 | Application and API security (S06, S01) | Threat model synthetic app, inspect auth, input validation and logging; remediate a safe lab finding | OWASP categories, security testing scope and risk |
+| 13 | Vulnerability assessment and remediation (S03, S06) | Interpret synthetic VAPT report, validate in owned lab, prioritise, remediate and retest | Distinguish scan result, impact, exploitability, false positive and compensating control |
+| 14 | Resilience and recovery (O02, C02) | Backup and restore synthetic service, verify data, measure restoration and discuss RPO/RTO | BCP/DR, change management, recovery evidence |
+| 15 | Governance, risk, information systems audit (S02, S07) | Map fictional controls to objectives, evidence, gap severity, remediation owner and closure criteria | Research relevant official RBI/CERT-In obligations and ISO/NIST concepts; distinguish law, guidance, standard and internal policy |
+| 16 | Integrated defensive capstone and recruitment checkpoint (X01) | Secure, monitor, assess and recover fictional service; show independent reasoning, evidence, remediation and executive summary | Technical mock interview and official vacancy/experience gap review |
 
-## Work-aligned fast lane (start during week 1 if needed)
-Use personal synthetic labs; real workplace changes require separate approval and controls. Do not transplant real employer configs here.
-1. Review container images, ports, environment config and health checks.
-2. Create a minimal local Java example with dummy directory integration; use a local mock service, not real LDAP credentials.
-3. Containerise, run, inspect logs, validate and document.
-4. Deploy to local Kubernetes; Service, optional ingress, ConfigMap/Secret concepts, probes, rollback.
-5. Build a small pipeline: test, package, image, registry, scan/report, approved dev deploy, verify, rollback.
-6. Return to deeper Linux/networking/Kubernetes lessons. No credential commits; no external access to enterprise systems.
+## Work-aligned fast lane
+If an approved work-related learning priority arises, practise the relevant concept in a separate synthetic lab: containerise a dummy application, use local mock identity, deploy to lab Kubernetes, build a secure pipeline, verify and roll back. Return to any missed foundations. Never copy real employer configuration, data or endpoints into the learning repo or personal AI.
 
 ## Checkpoints
-- End week 2: explain process, port, DNS, route, permission; demonstrate local service and network diagnostic.
-- End week 4: explain and run containers; contrast image/container/VM, proxy and TLS; reproduce a toy request flow.
-- End week 7: explain control plane vs worker, deployment vs service, endpoints, ingress, identity and storage. Deploy and recover a toy workload.
-- End week 10: explain delivery stages, registry, scan and approval; demonstrate repeatable deployment and rollback.
-- End week 16: independent capstone and a mock interview, plus a clean evidence record. If not met, repeat weak modules.
+- Week 2: verify Linux permissions, service diagnostics, basic access and network troubleshooting.
+- Week 4: demonstrate trust, authentication, authorisation, segmentation and negative access tests.
+- Week 6: show defensible vulnerability triage, verified remediation and an incident evidence trail.
+- Week 8: explain cloud security controls, responsibility boundaries and configuration failures.
+- Week 11: independently review secure workloads and delivery controls; show recovery.
+- Week 16: demonstrate integrated defensive controls, practical diagnosis, audit evidence, delayed recall and interview readiness. Repeat unverified skills rather than marking automatic completion.
 
-## Optional weeks 17–24 (choose by evidence)
-- 17–18: deeper Kubernetes/cloud networking and administration in personal labs.
-- 19–20: identity, secure architecture, observability and resilience; close gaps.
-- 21–22: one specialization sampler: cloud/infra, defensive security or AI infrastructure/ML foundations.
-- 23–24: compare official vacancy requirements, document relevant experience, choose next depth track and first certification if justified.
+## Optional weeks 17–24
+17–18: deeper host/network/cloud security, IAM or secure platform engineering according to skill gaps.
+19–20: SIEM/log analysis and incident response or vulnerability-management depth.
+21–22: governance/audit, control testing or security architecture; select one relevant primary depth track and adjacent track.
+23–24: compare recent official regular recruitment notices, build truthful professional-experience evidence and choose certifications only if useful against actual requirements.
 
-## Decision after foundation
-Compare three tracks across recent official regular recruitment notices (exclude outlier campaigns in a sensitivity check), relevant experience, transferable knowledge, personal interest, salary/benefits and realistic eligibility. Dedicated AI/ML roles may require additional mathematics, statistics, data engineering, model training and evaluation; don't confuse using an LLM with ML engineering. Dedicated security roles may need formally documented security work. Cloud/DevSecOps roles need more than certificates and tool knowledge. Choose one primary depth track, one adjacent supporting track, and retain AI literacy. No fixed certification list until requirements and actual skills are checked. Keep the internal promotion route open, but detailed promotion preparation is deferred.
+## Career decision
+Cybersecurity is the primary direction; the eventual specialism (security engineering/IAM, cloud security/DevSecOps, SOC/vulnerability management, or information security audit/GRC) depends on verified interest, skill evidence and official role requirements. Record regular vs contractual status, role duties, minimum recognised experience, degrees, certifications, age/category rules, compensation and service conditions; do not infer eligibility or assume vacancies. Keep internal promotion as a backup. AI literacy remains a useful tool, not a separate job target.

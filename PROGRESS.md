@@ -1,14 +1,14 @@
 # Progress — authoritative current state
 
-Updated: 2026-12-12 | Current position: Week 1, Day 1 Linux checkpoint (in progress)
+Plan updated: 2026-12-22 | Last assessed: 2026-12-12 | Current position: Week 1, Day 1 Linux checkpoint (in progress)
 
 Status codes: U unassessed; C concept; G guided practice; I independent; V verified; R revision required. Prior self-reported exposure is not independently tested.
 
 ## Starting context
 - User reports Java/Spring Boot experience, some Linux and networking familiarity, exposure to enterprise container platforms, deployment, identity and troubleshooting.
-- Wants intermediate foundations, then architecture depth, security and cloud skills; specialization deferred.
+- Primary career target is defensive cybersecurity for regular PSU, public-sector bank and government technical posts; specific depth track and eligibility remain evidence-based.
 - Upcoming work-aligned learning priorities: Java service migration to containers/Kubernetes, CI/CD and artifact repository concepts.
-- ChatGPT tutor by default, one question at a time in voice study. English: grammar + technical speaking.
+- ChatGPT or Hermes tutor mode; Hermes for isolated lab execution, Hindsight for curated session memory; one question at a time in voice study. English: grammar + technical speaking.
 - Linux concept diagnostic started; written answers assessed. No learner-executed lab evidence or delayed recall has been recorded.
 
 ## Current focus
@@ -48,6 +48,11 @@ Status codes: U unassessed; C concept; G guided practice; I independent; V verif
 | C02 | Availability, resilience and cost | U | — | — |
 | S01 | Identity, TLS, secure configuration | U | — | — |
 | S02 | Defensive security, governance, risk | U | — | — |
+| S03 | Host hardening, vulnerability assessment and remediation | U | — | — |
+| S04 | Defensive security monitoring, triage and incident response | U | — | — |
+| S05 | Cloud security controls, misconfiguration and assurance | U | — | — |
+| S06 | Application/API security and safe findings validation | U | — | — |
+| S07 | Information systems audit, governance and control testing | U | — | — |
 | O01 | Logs, metrics, traces and incidents | U | — | — |
 | O02 | Backups, restore and DR | U | — | — |
 | A01 | ChatGPT tutor and prompting | U | — | — |
@@ -70,4 +75,4 @@ Dates below are proposed retrieval checks based on the conversation checkpoint; 
 | L01 | 2026-12-12 | 2027-01-11 | Delayed recall and practical recheck | Pending |
 
 ## Decisions pending
-Cloud practice provider; personal lab environment; specialization and certifications (after foundation); employer-specific recruitment eligibility (verify at relevant time).
+Cloud practice provider; personal lab environment; specific defensive security specialism and certifications (after foundation); regular recruitment eligibility and documented relevant professional experience (verify using official notices). New S03–S07 are planned/unassessed; no prior skill assessment has changed.
