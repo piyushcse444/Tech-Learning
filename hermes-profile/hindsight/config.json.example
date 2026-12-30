@@ -1,0 +1,8 @@
+{
+  "bank_id": "REPLACE_WITH_EXISTING_CYBERSECURITY_BANK_ID",
+  "memory_mode": "hybrid",
+  "auto_retain": false,
+  "auto_recall": true,
+  "mirror_builtin_memory": false,
+  "recall_budget": "mid"
+}

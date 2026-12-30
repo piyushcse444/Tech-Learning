@@ -1,0 +1,7 @@
+# Partial example only. Review/merge into the dedicated profile after checking installed version.
+# Keep existing model/provider/API endpoint, enabled toolsets and other valid settings.
+terminal:
+  cwd: "REPLACE_WITH_ABSOLUTE_LOCAL_TECH_LEARNING_REPO_PATH"
+memory:
+  provider: hindsight
+# Profile isolation does not replace a separate lab VM or OS permission boundaries.
