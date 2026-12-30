@@ -10,6 +10,7 @@
 | 2026-12-06 | AI from day one, hobby optional | Practical tutor use without a second compulsory syllabus |
 | 2026-12-06 | English practice integrated into teach-back | Technical clarity matters more than grammar memorisation alone |
 | 2026-12-06 | Sanitised evidence only | Protect employer confidentiality and accurate interview claims |
+| 2026-12-30 | Combine Days 1–2 revision and move to Day 3 after practice | Learner reports prior study. Retain existing assessment until independent checks. |
 
 | 2026-12-22 | Defensive cybersecurity becomes the primary career direction | Learner explicitly prioritises regular PSU/government and public-sector bank cyber roles; preserve Linux fundamentals and use recruitment evidence to choose depth |
 | 2026-12-22 | Reorder 16-week roadmap around defensive controls, incident response and assurance | Retain existing skill IDs and evidence; add unassessed S03–S07 and keep secure platforms as supporting skills |

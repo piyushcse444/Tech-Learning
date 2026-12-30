@@ -13,6 +13,10 @@ Develop working intermediate foundations for defensive security engineering, IAM
 - Use Hermes for isolated lab setup and evidence collection, ChatGPT or Hermes for guided learning, Hindsight for curated memory. The learner owns reasoning. Retain existing skill IDs; new skills are unassessed.
 - Weekly outcomes rather than fixed deadlines; preserve a 20–25-hour sustainable budget and English practice.
 
+## Current Week 1 schedule
+
+Use the [30 Dec–5 Jan practice plan](01-linux/labs/revision-to-day3.md) for this week. Days 1–2 move into a single review block, followed by Day 3 processes and a short networking and HTTP introduction. Carry untested tasks forward.
+
 ## Core weeks
 | Week | Primary focus / skills | Practical outcome | Interview / assurance focus |
 |---|---|---|---|
