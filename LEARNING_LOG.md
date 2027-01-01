@@ -17,3 +17,13 @@ Use templates/session-summary-template.md. Include actual time, topics, what was
 ## 2026-12-30 — L01 revision planning
 
 Learner reports prior coverage of Days 1–2. Prepared [revision notes](01-linux/revision/day1-day2.md) and [practice plan](01-linux/labs/revision-to-day3.md). No new commands, assessed answers, mistakes or study duration recorded. L01 stays R. Next check file identity, then access decisions.
+
+## 2027-01-01
+
+**L01 · Written revision, duration unrecorded.** Learner correctly predicted the old inode after recreation and all four outcomes for hard links, a dangling symlink and an existing FD. The initial idea that an FD creates another inode was corrected. Service accounts limit exposure according to granted access. Reviewed lsof and storage diagnostics without running them.
+
+Directory answers initially required write for traversal and treated file read permission as enough without parent search. After correction the learner missed the known-name metadata case again but answered the wx case correctly under the intended mode. Tutor correction: the exercise printed an invalid mode string. The intended mode was 0703 (`drwx----wx`). Exclude the typo from learner errors.
+
+The learner answered the standalone sticky, SUID and SGID examples correctly after explanation. In the combined case they predicted 0640 and the correct read/write outcomes, omitted the group, gave 0750 instead of 2750 and allowed deletion despite sticky. T versus t was unfamiliar. [Worked correction](01-linux/notes/week1-day2-identity-and-permissions.md).
+
+L01 remains R. No learner or agent lab execution recorded this session. Next [task A](01-linux/labs/revision-to-day3.md). See [review dates](PROGRESS.md#revision-queue).

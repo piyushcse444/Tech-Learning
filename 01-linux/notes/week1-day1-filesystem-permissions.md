@@ -251,6 +251,17 @@ flowchart TD
 
 Opening a 10 GB log does **not** mean all 10 GB is in RAM. Disk allocation, cached pages and process memory are different.
 
+### 🧩 Same name, different file
+
+```text
+Java FD 5 → open file description → inode 1024 (old log)
+cat app.log → fresh path lookup   → inode 2048 (recreated log)
+```
+
+Opening an existing file creates an open reference without adding a hard link or creating another file inode. If three processes have it open, unlinking its only name leaves three open references. After A exits and B closes its FD, C can still use it. Once C closes the last reference, storage can be reclaimed if no relevant mappings or other references remain. A dangling symlink keeps only its target path.
+
+**Reading lsof** · For an illustrative row `java 4500 appsvc 5w REG`, the process is Java, PID 4500, running as appsvc with descriptor 5 open for writing. Suffixes r, w and u mean read, write and read/write. Entries like cwd and mem identify a working directory or mapping. A socket can also have a descriptor. Lookup visibility varies across users and containers.
+
 ### 📊 df vs du
 
 | `df -h` | `du -sh` |
@@ -473,7 +484,7 @@ flowchart TD
 
 Creating, unlinking or renaming normally requires **w + x on the parent directory** (both parents for a cross-directory rename). The file's own write bit is not required to unlink it. All ancestors must allow traversal.
 
-Sticky bit, immutable flags, read-only mounts, ACLs and security policy may impose further restrictions. Sticky bit is the next new topic; it has not been assessed.
+Sticky bit, immutable flags, read-only mounts, ACLs and security policy may impose further restrictions. See [Day 2](week1-day2-identity-and-permissions.md) for the sticky-bit and SGID review.
 
 ---
 
@@ -535,7 +546,7 @@ For the optional directory exercise, use an ordinary non-root user. Remove direc
 | Least-privilege intent | Executable mappings vs FD; interpreting configuration vs executing code |
 | Normal rwx/octal classes and deletion via writable/searchable parent | Ownership, user/group tools and special mode bits (not yet completed) |
 
-**Current next step:** answer the pending sticky-bit question after revising ordinary permissions and learning/revisiting user/group prerequisites. Then ownership, user/group tools, umask and other special permissions; run and report personal labs before progressing to L02–L04 and the networking baseline.
+**2027-01-01 follow-up** · [Review the mixed permissions case](week1-day2-identity-and-permissions.md), then start [practice A](../labs/revision-to-day3.md).
 
 > [!NOTE]
 > This visual rewrite is documentation only. No independent practical or delayed recall evidence has been added, and no skill status has changed.

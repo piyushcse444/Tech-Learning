@@ -13,3 +13,14 @@
 4. What does sticky mode change in a shared directory? Does it prevent editing a writable file?
 5. A program requests 666 with a 077 mask and no default ACL. Predict the result.
 6. Why could a log occupy storage after its final name disappears?
+
+## Mixed permissions
+
+Use ordinary unprivileged Linux permissions, accessible ancestors and no default ACLs. Predict first.
+
+1. Directory x only, file 000. Which operations succeed among listing the directory, inspecting a known file's metadata and reading its contents?
+2. Directory r only. Why might a detailed listing display filenames and errors together?
+3. A directory owned by root and group writers has mode 3770. Two members Ana and Dev share it. Ana creates a file requesting 0666 and a subdirectory requesting 0777 under umask 0007. Give owner, group and full modes. Can Dev edit, rename or remove Ana's file?
+4. What does the final T in drwxrws--T tell you? What changes if it becomes t?
+5. An ordinary user launches an eligible SUID binary owned by a non-root user. Whose effective UID applies if SUID is honoured? What happens to the shell?
+6. A process keeps writing through an FD after a log is deleted and recreated. What would you compare before assuming the new file is receiving writes?

@@ -29,3 +29,7 @@ Use an isolated disposable Linux scratch area and synthetic data. The Dec 23 lab
 > Check the isolated personal lab. Prepare A only, using two tiny synthetic files with equal contents. Vary their relationship without revealing it. Verify setup privately and give me only the working folder, filenames and objective. I choose and run every exercise command. Wait for my prediction and output. If you cannot observe my terminal, request sanitized output. Give one hint only on request. After I explain A, prepare B with an ordinary test identity and one dummy config. Keep the host untouched. Provide a reset for just these fixtures. Record what I demonstrated and any hints separately. Do not mark a lab complete from setup alone.
 
 [Revision sheet](../revision/day1-day2.md) · [Progress](../../PROGRESS.md)
+
+> For C, use a fresh, private lab with two existing non-root test identities and a shared group. Prepare a group-writable directory with SGID and sticky enabled, no default ACL and a known mask. Check the fixture privately. Give me the account names, scratch path and goal only. I run the tests. Reset only this exercise after review. If suitable isolation is unavailable, stop setup and report the limitation.
+
+**Evidence pending** · For each task capture prediction, sanitized output, explanation, help received and reset status.

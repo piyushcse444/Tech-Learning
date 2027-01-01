@@ -92,3 +92,12 @@ UID identifies a user. GID identifies a group. Check the process's effective ide
 Lowercase `s` or `t` means the corresponding execute bit is also set. Uppercase `S` or `T` means it is clear.
 
 **Ready for practice?** Close this sheet and try [one question](questions.md#day-1-and-day-2-recall) at a time. Leave the answer key closed until you have a prediction.
+
+## Mixed permissions refresher
+
+[Worked example and identity diagram](../notes/week1-day2-identity-and-permissions.md) · [Questions](questions.md#mixed-permissions)
+
+- Directory r lists names. Search x resolves known names. File r permits reading after lookup.
+- A sticky directory can deny removal even when parent wx is granted. Uppercase T still means sticky.
+- Compute ordinary bits first, then check inherited SGID on new directories. Report both owner and group.
+- [Open file refresher](../notes/week1-day1-filesystem-permissions.md) covers the difference between an existing FD and a new pathname lookup.

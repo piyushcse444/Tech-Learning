@@ -13,3 +13,12 @@
 4. Sticky limits removal and rename by other users, with exceptions for the directory owner and privileged processes. It does not control in-place writes.
 5. 600. The mask removes all group and other bits.
 6. A process can retain an open reference. Check for evidence before attributing a disk discrepancy to this cause.
+
+## Mixed permissions
+
+1. Metadata only. Listing needs directory r. Reading needs file r.
+2. Names are visible through r. The missing x blocks metadata lookup for each child.
+3. Both are Ana's and group writers. File 0660, directory 2770. Dev can edit the file in place. Sticky prevents rename and removal by Dev. Only SGID carries into the subdirectory.
+4. T means sticky with others x absent. Changing it to t adds others x while sticky remains set.
+5. The executable owner's effective identity applies at launch. The calling shell retains its identity.
+6. Compare the open file's device and inode with the current path's device and inode. The old FD can still point to a different, unlinked file.
