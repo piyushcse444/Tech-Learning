@@ -45,3 +45,19 @@ chown root:root   /srv/appsync
 chmod 644 /srv/appsync/latest-config.txt /srv/appsync/config.bak
 
 chmod 744 /srv/appsync
+
+# --- Lab A: file identity exercise (/labs/lab-a) ---
+# Fixed mapping (randomly chosen 2026-12-23; private key: answers-lab-a.md):
+#   recovery.conf -> application.conf   (symbolic link)
+#   backup.conf <-> production.conf     (hard link, shared inode)
+#   application.conf                    (independent file; symlink target)
+# All four names carry identical synthetic content on purpose.
+mkdir -p /labs/lab-a
+LABA_CONF='# synthetic config - lab-a\nservice=labapp\nmode=standby\nsynthetic=true\ngenerated=2026-12-23\n'
+printf "$LABA_CONF" > /labs/lab-a/backup.conf
+printf "$LABA_CONF" > /labs/lab-a/application.conf
+ln /labs/lab-a/backup.conf /labs/lab-a/production.conf
+ln -s /labs/lab-a/application.conf /labs/lab-a/recovery.conf
+chown -R appsvc:appsvc /labs
+chmod 755 /labs /labs/lab-a
+chmod 644 /labs/lab-a/backup.conf /labs/lab-a/application.conf /labs/lab-a/production.conf
