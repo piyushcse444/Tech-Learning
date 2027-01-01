@@ -27,3 +27,7 @@ Directory answers initially required write for traversal and treated file read p
 The learner answered the standalone sticky, SUID and SGID examples correctly after explanation. In the combined case they predicted 0640 and the correct read/write outcomes, omitted the group, gave 0750 instead of 2750 and allowed deletion despite sticky. T versus t was unfamiliar. [Worked correction](01-linux/notes/week1-day2-identity-and-permissions.md).
 
 L01 remains R. No learner or agent lab execution recorded this session. Next [task A](01-linux/labs/revision-to-day3.md). See [review dates](PROGRESS.md#revision-queue).
+
+## 2027-01-01 · Lab A complete
+
+[Independent learner evidence](01-linux/labs/revision-to-day3.md) covers metadata, hard-link writes, dangling symlink failure and recovery, and inode reuse. Phase 3 predictions 5/5. Earlier corrections covered inode types and symlink length. Duration and reset unreported. L01 remains R pending permission practice. Next B, then C and delayed recall.

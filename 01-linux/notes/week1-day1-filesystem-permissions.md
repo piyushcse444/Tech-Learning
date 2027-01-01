@@ -1,7 +1,7 @@
 # 🐧 Week 1, Day 1 — Linux files, links, hierarchy and permissions
 
 > **Study checkpoint:** 2026-12-12 · **Skills:** L01 (primary), introductory L02 / L04 / L05 / S01  
-> **Visual revision:** 2026-12-23 · **Status:** L01 needs revision; no independent lab or delayed recall verified.
+> **Visual revision:** 2026-12-23 · **Status:** L01 needs revision; Lab A demonstrated on 2027-01-01. Permission practice pending.
 
 Learn what Linux does, **why** it does it, and how to investigate it in an isolated security lab. You do not need to memorize every command.
 
@@ -546,9 +546,9 @@ For the optional directory exercise, use an ordinary non-root user. Remove direc
 | Least-privilege intent | Executable mappings vs FD; interpreting configuration vs executing code |
 | Normal rwx/octal classes and deletion via writable/searchable parent | Ownership, user/group tools and special mode bits (not yet completed) |
 
-**2027-01-01 follow-up** · [Review the mixed permissions case](week1-day2-identity-and-permissions.md), then start [practice A](../labs/revision-to-day3.md).
+**2027-01-01 follow-up** · [Review the mixed permissions case](week1-day2-identity-and-permissions.md), then start [practice B](../labs/revision-to-day3.md).
 
 > [!NOTE]
-> This visual rewrite is documentation only. No independent practical or delayed recall evidence has been added, and no skill status has changed.
+> [Lab A](../labs/revision-to-day3.md) showed inode 12679 reused after deletion. When another hard link keeps the original inode alive, as in section 2, a new file on that filesystem cannot take its number. Once the original inode is freed, its number can be reused.
 
 [Linux overview](../README.md) · [Quick commands](../quick-command.md) · [Revision questions](../revision/questions.md) · [Progress registry](../../PROGRESS.md)
