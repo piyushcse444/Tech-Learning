@@ -9,7 +9,7 @@ RUN apt-get update \
       sudo lsof procps bsdutils acl file python3 curl ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
-COPY provision.sh /usr/local/sbin/provision.sh
-RUN chmod +x /usr/local/sbin/provision.sh && /usr/local/sbin/provision.sh
+COPY provision.sh provision-lab-b.sh /usr/local/sbin/
+RUN chmod +x /usr/local/sbin/provision.sh /usr/local/sbin/provision-lab-b.sh && /usr/local/sbin/provision.sh
 
 CMD ["sleep", "infinity"]

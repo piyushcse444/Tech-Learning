@@ -61,3 +61,7 @@ ln -s /labs/lab-a/application.conf /labs/lab-a/recovery.conf
 chown -R appsvc:appsvc /labs
 chmod 755 /labs /labs/lab-a
 chmod 644 /labs/lab-a/backup.conf /labs/lab-a/application.conf /labs/lab-a/production.conf
+
+# --- Lab B: handoff share (ownership/groups/directory permissions) ---
+# Delegated to provision-lab-b.sh (idempotent; private key: answers-lab-b.md).
+/usr/local/sbin/provision-lab-b.sh
