@@ -1,11 +1,11 @@
 ## Session Hindsight Memory
 
-CYBER-W01-2027-01-01-01 · 2027-01-01 · L01 revision · L02 and L04 preview
+CYBER-W01-2027-01-01-02 · 2027-01-01 · L01 Lab A
 
-The learner correctly predicted that a process keeps writing to the old inode after a pathname is recreated. Opening an existing file adds a reference without creating a new inode. The learner also correctly predicted that a dangling symlink cannot keep the target’s data allocated.
+Hermes prepared the lab. The learner independently used ls, diff, cat, redirection and rm to test file identity. Appending to production.conf increased both hard-linked names from 91 to 111 bytes. The learner recognized that backup.conf cannot preserve the previous contents during an in-place edit.
 
-Directory traversal initially seemed to require write access. Search permission alone allows known-name lookup. Directory read permission lists names. The learner missed the metadata case twice before answering a later variation correctly.
+The learner initially counted the symlink among regular files. The correction was two regular-file inodes plus one symlink inode. The symlink’s 28 bytes measure its stored pathname.
 
-Standalone SUID, SGID and sticky examples were answered correctly after explanation. In the combined case, the learner correctly predicted file mode 0640 and group read-only access, omitted the inherited group, missed SGID in directory mode 2750 and allowed deletion despite sticky. Uppercase T means sticky remains enabled while others lack execute permission.
+All five deletion predictions were correct. The learner observed a dangling link, recreated the target and verified matching contents through both paths. Inode number 12679 was reused, as anticipated. The symlink resolved by pathname.
 
-L01 remains R. No terminal evidence was provided. Next, independently compare two synthetic files in practice A. Then verify account access in B. Recheck which special bits a subdirectory inherits and who may rename a shared file.
+Lab A is complete. L01 remains R pending permission practice. No reset was reported. Next, predict and verify service-account access in Lab B. Recheck the January 1 gaps in directory lookup, inherited SGID and sticky deletion. Would a symlink recover if the replacement received a different inode number?

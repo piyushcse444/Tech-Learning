@@ -1,6 +1,6 @@
 # Progress — authoritative current state
 
-Last assessed 2027-01-01 · Week 1 · L01 theory reviewed, independent lab next
+Last assessed 2027-01-01 · Week 1 · L01 Lab A complete, B next
 
 Status codes: U unassessed; C concept; G guided practice; I independent; V verified; R revision required. Prior self-reported exposure is not independently tested.
 
@@ -9,17 +9,18 @@ Status codes: U unassessed; C concept; G guided practice; I independent; V verif
 - Primary career target is defensive cybersecurity for regular PSU, public-sector bank and government technical posts; specific depth track and eligibility remain evidence-based.
 - Upcoming work-aligned learning priorities: Java service migration to containers/Kubernetes, CI/CD and artifact repository concepts.
 - ChatGPT or Hermes tutor mode; Hermes for isolated lab execution, Hindsight for curated session memory; one question at a time in voice study. English: grammar + technical speaking.
-- Written predictions reviewed. No independent terminal evidence yet.
+- Written predictions reviewed. Independent terminal evidence for links recorded.
 
 ## Current focus
 
 - [x] Days 1–2 theory covered by learner report on 2026-12-30. L01 remains R pending evidence.
 - [x] Reviewed links, FDs, permissions, SUID, SGID, sticky and umask in conversation on 2027-01-01.
-- [ ] [Practice A then B](01-linux/labs/revision-to-day3.md), followed by mixed-permission task C in the catch-up slot.
+- [x] [Lab A evidence](01-linux/labs/revision-to-day3.md#lab-a-evidence--2027-01-01)
+- [ ] [Practice B](01-linux/labs/revision-to-day3.md), followed by mixed-permission task C in the catch-up slot.
 - [x] Read the study rules.
 - [x] Discuss filesystem/inodes, links, hierarchy and ordinary rwx permissions.
 - [ ] Recheck known-name metadata, directory inheritance, sticky deletion, inode exhaustion and disk accounting.
-- [ ] Run disposable inode/link and permission labs; capture actual evidence.
+- [ ] Capture remaining permission lab evidence.
 - [ ] Complete Linux baseline (L01–L04).
 - [ ] Complete networking baseline (N01–N03).
 - [ ] Create a disposable local lab plan and take a baseline snapshot where applicable.
@@ -73,7 +74,7 @@ Dates below are proposed retrieval checks based on the conversation checkpoint; 
 | Skill ID | Last checked | Due | Question or gap | Result |
 |---|---|---|---|---|
 | L01 | 2026-12-12 | 2026-12-13 | Hard vs symbolic link after unlink/recreate; directory x vs file permissions | Link predictions correct by Jan 1. Directory lookup inconsistent. |
-| L01 | 2026-12-12 | 2026-12-15 | Explain inode allocation/exhaustion and independently run links lab | Pending |
+| L01 | 2026-12-12 | 2026-12-15 | Explain inode allocation/exhaustion and independently run links lab | Links demonstrated Jan 1. Inode exhaustion pending. |
 | L01 / L02 / L04 | 2026-12-12 | 2026-12-19 | Explain deleted-open files, fd vs RAM, df vs du; demonstrate safe example | FD lifetime predicted correctly. Disk comparison and demonstration pending. |
 | L01 | 2026-12-12 | 2026-12-26 | Mixed retrieval: hierarchy, octal mode, least privilege | Pending |
 | L01 | 2026-12-12 | 2027-01-11 | Delayed recall and practical recheck | Pending |
