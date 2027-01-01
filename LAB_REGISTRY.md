@@ -2,6 +2,7 @@
 Status PLANNED means unexecuted; actual evidence is stored in relevant topic lab files and PROGRESS.md.
 | Lab | Skills | Status / reference |
 |---|---|---|
+| Linux Practical 01 | L01 | [PLANNED · independent A/B, then special bits C](01-linux/labs/revision-to-day3.md) |
 | Linux baseline | L01–L04 | PLANNED: 01-linux/labs/000-baseline.md |
 | Seven-day Linux security sprint | L01–L05 | PLANNED: PR #3 (pending merge) |
 | Networking baseline | N01–N03 | PLANNED: 02-networking/labs/000-baseline.md |

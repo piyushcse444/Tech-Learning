@@ -77,3 +77,18 @@ rm fd-demo.txt
 cat <&5
 exec 5<&-
 ```
+
+```bash
+id
+id -ru
+id -u
+id -g
+id -Gn
+umask
+umask -S
+ls -ld .
+stat -c '%A %a %U %G %d:%i %h %n' .
+namei -l "$PWD"
+lsof -p "$$"
+lsof -nP -iTCP:8003 -sTCP:LISTEN
+```
