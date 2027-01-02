@@ -85,7 +85,7 @@ UID identifies a user. GID identifies a group. Check the process's effective ide
 
 | Leading digit | Where it matters | Effect |
 |---|---|---|
-| 1 · sticky | Shared directory such as 1777 | With ordinary parent permissions, deletion or rename is generally limited to the file owner, directory owner or a privileged process. Contents have separate permissions. |
+| 1 · sticky (t) | Shared directory such as 1777 | With ordinary parent permissions, deletion or rename is generally limited to the file owner, directory owner or a privileged process. Contents have separate permissions. |
 | 2 · SGID | Directory | New entries inherit its group. On an eligible executable it can set the effective group. |
 | 4 · SUID | Eligible executable | Can set the effective user to the file owner during execution, subject to system restrictions. |
 
