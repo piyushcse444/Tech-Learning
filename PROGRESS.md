@@ -1,6 +1,6 @@
 # Progress — authoritative current state
 
-Last assessed 2027-01-01 · Week 1 · L01 Lab A complete, B next
+Last assessed 2027-01-02 · Week 1 · Labs A and B complete
 
 Status codes: U unassessed; C concept; G guided practice; I independent; V verified; R revision required. Prior self-reported exposure is not independently tested.
 
@@ -16,11 +16,12 @@ Status codes: U unassessed; C concept; G guided practice; I independent; V verif
 - [x] Days 1–2 theory covered by learner report on 2026-12-30. L01 remains R pending evidence.
 - [x] Reviewed links, FDs, permissions, SUID, SGID, sticky and umask in conversation on 2027-01-01.
 - [x] [Lab A evidence](01-linux/labs/revision-to-day3.md#lab-a-evidence--2027-01-01)
-- [ ] [Practice B](01-linux/labs/revision-to-day3.md), followed by mixed-permission task C in the catch-up slot.
+- [x] [Lab B investigation](01-linux/labs/revision-to-day3.md#lab-b-evidence)
+- [ ] Practice C and delayed recall.
 - [x] Read the study rules.
 - [x] Discuss filesystem/inodes, links, hierarchy and ordinary rwx permissions.
 - [ ] Recheck known-name metadata, directory inheritance, sticky deletion, inode exhaustion and disk accounting.
-- [ ] Capture remaining permission lab evidence.
+- [ ] Capture special-bit lab evidence.
 - [ ] Complete Linux baseline (L01–L04).
 - [ ] Complete networking baseline (N01–N03).
 - [ ] Create a disposable local lab plan and take a baseline snapshot where applicable.
@@ -30,7 +31,7 @@ Status codes: U unassessed; C concept; G guided practice; I independent; V verif
 ## Skill registry
 | ID | Skill | Status | Evidence link / date | Next review |
 |---|---|---|---|---|
-| L01 | Filesystem, permissions, users | R | [Partial concept assessment, 2026-12-12](01-linux/notes/week1-day1-filesystem-permissions.md#11-checkpoint) and [Jan 1 review](LEARNING_LOG.md#2027-01-01) | 2027-01-02 |
+| L01 | Filesystem, permissions, users | R | [Partial concept assessment, 2026-12-12](01-linux/notes/week1-day1-filesystem-permissions.md#11-checkpoint) and [Lab B](01-linux/labs/revision-to-day3.md#lab-b-evidence) | 2027-01-03 |
 | L02 | Processes, signals, services, logs | U | — | — |
 | L03 | Shell, redirection, scripting | U | — | — |
 | L04 | Packages, storage, resource diagnostics | U | — | — |
@@ -75,11 +76,12 @@ Dates below are proposed retrieval checks based on the conversation checkpoint; 
 |---|---|---|---|---|
 | L01 | 2026-12-12 | 2026-12-13 | Hard vs symbolic link after unlink/recreate; directory x vs file permissions | Link predictions correct by Jan 1. Directory lookup inconsistent. |
 | L01 | 2026-12-12 | 2026-12-15 | Explain inode allocation/exhaustion and independently run links lab | Links demonstrated Jan 1. Inode exhaustion pending. |
-| L01 / L02 / L04 | 2026-12-12 | 2026-12-19 | Explain deleted-open files, fd vs RAM, df vs du; demonstrate safe example | FD lifetime predicted correctly. Disk comparison and demonstration pending. |
+| L01 / L02 / L04 | 2026-12-12 | 2026-12-19 | Explain deleted-open files, fd vs RAM, df vs du; demonstrate safe example | FD lifetime predicted correctly. Disk comparison and demonstration pending. Previously reversed df and du. |
 | L01 | 2026-12-12 | 2026-12-26 | Mixed retrieval: hierarchy, octal mode, least privilege | Pending |
 | L01 | 2026-12-12 | 2027-01-11 | Delayed recall and practical recheck | Pending |
 | L01 | 2027-01-01 | 2027-01-02 | Predict complete child modes and sticky restrictions, then compare with [lab evidence](01-linux/labs/revision-to-day3.md) | Planned |
 | L01 | 2027-01-01 | 2027-01-04 | [Mixed recall](01-linux/revision/questions.md#mixed-permissions) without hints | Planned |
+| L01 | 2027-01-02 | 2027-01-03 | Explain owner selection and file write versus parent write, then verify SGID and sticky in C | B demonstrated, C pending |
 
 ## Decisions pending
 Cloud practice provider; personal lab environment; specific defensive security specialism and certifications (after foundation); regular recruitment eligibility and documented relevant professional experience (verify using official notices). New S03–S07 are planned/unassessed.

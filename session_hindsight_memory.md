@@ -1,11 +1,9 @@
 ## Session Hindsight Memory
 
-CYBER-W01-2027-01-01-02 · 2027-01-01 · L01 Lab A
+CYBER-W01-2027-01-02-01 · 2027-01-02 · L01 Lab B
 
-Hermes prepared the lab. The learner independently used ls, diff, cat, redirection and rm to test file identity. Appending to production.conf increased both hard-linked names from 91 to 111 bytes. The learner recognized that backup.conf cannot preserve the previous contents during an in-place edit.
+Hermes prepared the lab. The learner independently inspected permissions and tested access as appsvc. In config, names were visible but child metadata and content were inaccessible. Inbox listing and traversal failed because the account lacked group membership.
 
-The learner initially counted the symlink among regular files. The correction was two regular-file inodes plus one symlink inode. The symlink’s 28 bytes measure its stored pathname.
+The learner initially combined owner and group bits. In outbox, owner permissions alone applied. The learner entered the directory, saw listing denied, wrote a report, read its contents, inspected its metadata and removed it. The learner correctly explained how write and search permit entry changes without directory read access.
 
-All five deletion predictions were correct. The learner observed a dangling link, recreated the target and verified matching contents through both paths. Inode number 12679 was reused, as anticipated. The symlink resolved by pathname.
-
-Lab A is complete. L01 remains R pending permission practice. No reset was reported. Next, predict and verify service-account access in Lab B. Recheck the January 1 gaps in directory lookup, inherited SGID and sticky deletion. Would a symlink recover if the replacement received a different inode number?
+The inbox redesign was guided and remains untested. Earlier mistakes included broadening access to unrelated users. File reads require file read permission as well as path traversal. Lab B is complete. L01 remains R pending mixed permissions and delayed recall. Next, predict and verify inherited group, complete child modes and sticky deletion in Lab C. Recheck why a writable file may resist deletion.

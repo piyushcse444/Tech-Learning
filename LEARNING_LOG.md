@@ -31,3 +31,7 @@ L01 remains R. No learner or agent lab execution recorded this session. Next [ta
 ## 2027-01-01 · Lab A complete
 
 [Independent learner evidence](01-linux/labs/revision-to-day3.md) covers metadata, hard-link writes, dangling symlink failure and recovery, and inode reuse. Phase 3 predictions 5/5. Earlier corrections covered inode types and symlink length. Duration and reset unreported. L01 remains R pending permission practice. Next B, then C and delayed recall.
+
+## 2027-01-02 · L01 Lab B
+
+[Independent tests and guided inbox design](01-linux/labs/revision-to-day3.md#lab-b-evidence). Learner explained owner -wx after earlier class-selection correction. No inbox change tested. Duration unknown. Lab C and delayed recall pending. L01 stays R.
