@@ -1,6 +1,6 @@
 # Week 1 • Revision → practice → Day 3
 
-**Proposed 30 Dec 2026 – 5 Jan 2027 · 6 hours · A complete, B and C pending**
+**Proposed 30 Dec 2026 – 5 Jan 2027 · 6 hours · A and B complete · C pending**
 
 The learner reports studying Days 1–2. Combine their review, then move to processes. This schedule replaces the earlier daily sequence for this week only. If time is short, use the catch-up day rather than doubling the next session.
 
@@ -29,6 +29,20 @@ Hermes reported preparing an isolated four-name variant. The learner independent
 - The learner correctly predicted that inode reuse was possible. The same number at two different times does not establish continuous identity. The link followed its stored path, regardless of the new inode number.
 - Initial corrections covered counting two regular-file inodes plus one symlink inode, and distinguishing pathname length from target size. Rename was predicted only.
 
+## Lab B evidence
+
+**2027-01-02 · L01 · Completed investigation.** Hermes prepared the synthetic lab. The learner ran the commands as appsvc and shared terminal output. No access changes or reset reported.
+
+| Directory | Selected bits | Observed |
+|---|---|---|
+| config · root:root 0744 | others r-- | Saw app.conf with a lookup error. Could inspect config itself. Child metadata, cd and cat failed. |
+| inbox · root:lab-inbound 0770 | others --- | Listing and entry denied. id showed appsvc and appsync. The group file listed deploy. |
+| outbox · appsvc:appsvc 0350 | owner -wx | Entered successfully. Listing failed. Wrote and read a known report, inspected mode 0644 and size 19 bytes, then removed the entry without a reported error. |
+
+**Reasoning.** The learner initially combined owner and group permissions. Owner bits alone applied. After feedback the learner correctly explained how creating and deleting entries can work without listing names. Reading used the report's own owner read bit. The command used for writing could also truncate a pre-existing file. Use a guaranteed fresh name in future.
+
+**Design exercise only.** After hints the learner proposed deploy ownership, a reader group and 0750. For group inheritance the reviewed model uses 2750 and creation mask 0027, yielding 0640 files and 2750 subdirectories under usual requests without default ACLs. The live inbox remained unchanged. Test inheritance and sticky rules separately in C.
+
 ## First practice session • after revision
 
 Use an isolated disposable Linux scratch area and synthetic data. The Dec 23 lab branch documents a Docker environment without systemd. Check that the lab is available first. Use ordinary processes and loopback inside the lab. Leave service-unit exercises for a systemd-enabled environment.
@@ -49,4 +63,4 @@ Use an isolated disposable Linux scratch area and synthetic data. The Dec 23 lab
 
 > For C, use a fresh, private lab with two existing non-root test identities and a shared group. Prepare a group-writable directory with SGID and sticky enabled, no default ACL and a known mask. Check the fixture privately. Give me the account names, scratch path and goal only. I run the tests. Reset only this exercise after review. If suitable isolation is unavailable, stop setup and report the limitation.
 
-**Evidence pending for B and C** · For each task capture prediction, sanitized output, explanation, help received and reset status.
+**Evidence pending for C** · For each task capture prediction, sanitized output, explanation, help received and reset status.
